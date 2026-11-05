@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero Scrum · Competencias Digitales CEDID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f4f2ec; --card:#ffffff; --ink:#18202e; --ink2:#2a3345; --muted:#6b7280; --line:#e4e0d6;
+  --accent:#2f5bea; --ok:#1f9d6b; --warn:#e0a106; --bad:#d64545; --soft:#faf9f5;
+  --r:14px; --shadow:0 1px 2px rgba(24,32,46,.06),0 4px 14px rgba(24,32,46,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+
+/* Header */
+header{background:var(--ink);color:#fff;padding:22px 0 0}
+.hrow{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.brand small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#9fb0d0;font-weight:600}
+.brand h1{font-size:28px;font-weight:800;margin:4px 0 2px}
+.brand p{margin:0;color:#c7d0e0;font-size:13px}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#26304a;border:1px solid #36425f;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+.btn-ghost{background:transparent;border:1px solid #3d4967;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn-ghost:hover{background:#26304a}
+nav.tabs{display:flex;gap:2px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{background:none;border:0;color:#aab6cc;padding:12px 16px;cursor:pointer;font-weight:600;border-radius:10px 10px 0 0;white-space:nowrap}
+nav.tabs button:hover{color:#fff}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+
+.banner{background:#fff4d6;border:1px solid #f1d68a;color:#6b4e00;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner button{background:#6b4e00;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+
+main{padding:22px 0 40px}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.chartbox{position:relative;height:260px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .lbl{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;margin:4px 0 2px}
+.kpi .val small{font-size:15px;color:var(--muted);font-weight:600}
+.kpi .det{font-size:12.5px;color:var(--muted)}
+.bar{height:8px;background:#ece8de;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .4s}
+
+/* Epic progress */
+.ep{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:14px}
+.ep b{font-weight:600}
+.ep span{color:var(--muted);font-size:12.5px}
+.ep .bar{grid-column:1/-1;margin-top:4px}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef1fb;color:var(--accent)}
+
+/* Team */
+.member{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.member:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+.member .r{margin-left:auto}
+.alert{background:#fdeceb;color:#9b2c2c;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-top:10px}
+
+/* Toolbar */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.toolbar .sp{flex:1}
+select,input[type=text],input[type=search],input[type=date],input[type=number],input[type=url],input[type=password],textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,91,234,.12)}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--ink2)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f0c4c4}
+.btn.danger.arm{background:var(--bad);color:#fff}
+
+/* Kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;align-items:start}
+.col{background:#ebe7dd;border-radius:var(--r);padding:10px;min-height:300px;transition:background .15s}
+.col.over{background:#dfe6fb}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.colh h3{font-size:14px;display:flex;align-items:center;gap:8px}
+.colh .n{font-size:12px;color:var(--muted);font-weight:600}
+.colh .sd{width:10px;height:10px;border-radius:3px}
+.kc{background:#fff;border-radius:11px;padding:11px 12px 10px;margin-bottom:9px;border-left:4px solid #999;box-shadow:var(--shadow);cursor:grab;transition:transform .12s, box-shadow .12s}
+.kc:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(24,32,46,.1)}
+.kc.drag{opacity:.4}
+.kc .t{font-weight:600;font-size:13.5px;margin:4px 0 8px}
+.kc .meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.kc .meta .pts{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--ink)}
+.kc .av{width:24px;height:24px;font-size:10px}
+.prio-Alta{color:var(--bad)} .prio-Media{color:var(--warn)} .prio-Baja{color:var(--ok)}
+.empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 6px;border:1.5px dashed #cfc9bb;border-radius:10px}
+
+/* Table */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--soft)}
+.est{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.est-0{background:#eef0f3;color:#4b5563}.est-1{background:#e6edff;color:#2f5bea}.est-2{background:#fff2d1;color:#8a6100}.est-3{background:#dcf5ea;color:#167a52}
+.tblwrap{overflow-x:auto}
+
+/* Sprints */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sc{position:relative}
+.sc .st{position:absolute;top:16px;right:16px}
+.sc .dates{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.sc .goal{font-size:13px;min-height:38px}
+.sc.active{border:2px solid var(--accent)}
+.st-Activo{background:#e6edff;color:var(--accent)}.st-Cerrado{background:#dcf5ea;color:#167a52}.st-Planeado{background:#eef0f3;color:#4b5563}
+.retro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.rcol h4{margin:0 0 8px;font-size:13.5px}
+.note{background:#fffbe8;border:1px solid #f2e3a6;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;display:flex;gap:8px;justify-content:space-between}
+.rcol.mejorar .note{background:#fff0ee;border-color:#f6cfc8}
+.rcol.accion .note{background:#eaf6ff;border-color:#c3def5}
+.note button,.x{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 2px}
+.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0}
+
+/* Daily */
+.dgrid{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+form.stack label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+form.stack label>input,form.stack label>select,form.stack label>textarea{display:block;width:100%;margin-top:5px;font-weight:400}
+.dday{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;margin:14px 0 8px;font-size:15px}
+.dentry{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.dentry .q{font-size:12px;color:var(--muted);font-weight:600}
+.dentry p{margin:0 0 6px}
+.dentry .blk{background:#fdeceb;color:#9b2c2c;border-radius:8px;padding:6px 9px;font-size:13px}
+
+/* Resultados */
+.dtable input{width:74px;padding:6px 8px}
+.ind{display:grid;grid-template-columns:auto 1fr 190px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ind:last-child{border-bottom:0}
+.sem{width:14px;height:14px;border-radius:50%}
+.ind .nm{font-weight:600}
+.ind .vals{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;color:var(--muted)}
+.ind .vals input{width:70px;padding:5px 8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(24,32,46,.5)}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dh h2{font-size:20px}
+.db{padding:18px 22px;max-height:65vh;overflow:auto}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.df .l{margin-right:auto}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+.loading{padding:60px;text-align:center;color:var(--muted)}
+
+@media (max-width:1000px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2,.dgrid{grid-template-columns:1fr}
+  .kanban{grid-template-columns:repeat(4,260px);overflow-x:auto;padding-bottom:8px}
+  .retro{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:1fr}
+  .row3,.row2{grid-template-columns:1fr}
+  .brand h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="brand">
+        <small>Proyecto I · Especialización en Gerencia de Proyectos</small>
+        <h1>Tablero Scrum · Competencias Digitales</h1>
+        <p>Plan estratégico para reducir la brecha tecnológica · Grado 8.° · IE CEDID Ciudad Bolívar</p>
+      </div>
+      <div class="hright">
+        <span class="pill" id="hdrSprint"><span class="dot"></span>Cargando…</span>
+        <button class="btn-ghost" id="btnReload" title="Recargar datos">↻ Recargar</button>
+        <button class="btn-ghost" id="btnCfg">⚙ Conexión</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-v="resumen" class="on">Resumen</button>
+      <button data-v="tablero">Tablero</button>
+      <button data-v="backlog">Product Backlog</button>
+      <button data-v="sprints">Sprints y retro</button>
+      <button data-v="daily">Daily</button>
+      <button data-v="resultados">DigComp e indicadores</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banner"></div>
+  <main id="app"><div class="loading">Cargando tablero…</div></main>
+</div>
+
+<footer>Tablero Scrum propio · Google Sheets + Apps Script + GitHub Pages · Desarrollado por Hope – Julieth Rivera</footer>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   Pega aquí la URL de tu Web App de Apps Script (termina en /exec)
+   o configúrala desde el botón ⚙ Conexión.
+   ========================================================= */
+const API_URL_DEFAULT = '';
+
+const ESTADOS = ['Por hacer','En progreso','En revisión','Hecho'];
+const EST_COLORS = ['#9ca3af','#2f5bea','#e0a106','#1f9d6b'];
+const PUNTOS = [1,2,3,5,8,13];
+const PRIOS = ['Alta','Media','Baja'];
+const ROLES = ['Product Owner','Scrum Master','Developer'];
+const RETRO = [{k:'bien',t:'¿Qué funcionó?'},{k:'mejorar',t:'¿Qué mejorar?'},{k:'accion',t:'Acciones para el próximo sprint'}];
+const AV_COLORS = ['#2f5bea','#0f9d8a','#e2711d','#9b4dca','#d64545','#5b6478','#1f9d6b'];
+
+let DB = null, DEMO = true, VIEW = 'resumen';
+const charts = {};
+const ui = { sprint:null, epica:'', resp:'', q:'', retroSprint:null };
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const parseD = s => { if(!s) return null; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y,m-1,d); };
+const fmtD = s => { const d = parseD(s); return d ? d.toLocaleDateString('es-CO',{day:'numeric',month:'short'}) : '—'; };
+const fmtDL = s => { const d = parseD(s); return d ? d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}) : '—'; };
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
+const opts = (list, val, lbl) => list.map(o => {
+  const v = typeof o === 'object' ? o.id : o, t = typeof o === 'object' ? (lbl ? lbl(o) : o.nombre) : o;
+  return `<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`;
+}).join('');
+const initials = n => String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const memberColor = id => { const i = DB.Equipo.findIndex(m=>m.id===id); return AV_COLORS[(i<0?0:i) % AV_COLORS.length]; };
+const member = id => DB.Equipo.find(m=>m.id===id);
+const epic = id => DB.Epicas.find(e=>e.id===id) || {nombre:'Sin épica',color:'#999'};
+const sprintOf = id => DB.Sprints.find(s=>s.id===id);
+const pts = list => list.reduce((a,s)=>a+(num(s.puntos)||0),0);
+const done = list => list.filter(s=>s.estado==='Hecho');
+
+function currentSprint(){
+  const act = DB.Sprints.find(s=>s.estado==='Activo');
+  if (act) return act;
+  const t = today();
+  return DB.Sprints.find(s=>s.inicio<=t && s.fin>=t) || DB.Sprints[DB.Sprints.length-1] || null;
+}
+const sortSprints = () => DB.Sprints.sort((a,b)=>String(a.inicio).localeCompare(String(b.inicio)));
+
+/* ---------- configuración ---------- */
+function cfg(){ return Object.assign({apiUrl:API_URL_DEFAULT, clave:''}, store.get('scrum_cfg')||{}); }
+
+/* ---------- datos ---------- */
+async function load(){
+  const c = cfg();
+  if (c.apiUrl){
+    try{
+      const r = await fetch(c.apiUrl + (c.apiUrl.includes('?')?'&':'?') + 't=' + Date.now());
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error||'Error');
+      DB = normalize(j.data); DEMO = false;
+    }catch(e){
+      console.error(e);
+      toast('No se pudo conectar con la hoja. Mostrando demostración.');
+      DB = normalize(store.get('scrum_demo') || demoData()); DEMO = true;
+    }
+  } else {
+    DB = normalize(store.get('scrum_demo') || demoData()); DEMO = true;
+  }
+  sortSprints();
+  const cs = currentSprint();
+  if (!ui.sprint) ui.sprint = cs ? cs.id : '';
+  if (!ui.retroSprint) ui.retroSprint = cs ? cs.id : '';
+}
+function normalize(d){
+  const out = {};
+  ['Backlog','Epicas','Sprints','Equipo','Daily','Retro','Diagnostico','Indicadores'].forEach(k=>{
+    out[k] = (d[k]||[]).map(r=>{ const o={}; Object.keys(r).forEach(f=>o[f]= r[f]===null||r[f]===undefined ? '' : (typeof r[f]==='string'? r[f] : r[f])); return o; });
+  });
+  out.Backlog.forEach(s=>{ s.puntos = num(s.puntos)||0; s.estado = ESTADOS.includes(s.estado)?s.estado:'Por hacer'; });
+  return out;
+}
+function persistDemo(){ if (DEMO) store.set('scrum_demo', DB); }
+
+async function api(body){
+  if (DEMO) { persistDemo(); return; }
+  const c = cfg();
+  try{
+    const r = await fetch(c.apiUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({clave:c.clave}, body))});
+    const j = await r.json();
+    if (!j.ok) toast('No se guardó: ' + (j.error||'error'));
+  }catch(e){ toast('No se guardó: sin conexión con la hoja'); }
+}
+function save(sheet, row){
+  if (!row.id) row.id = uid(sheet.slice(0,2).toUpperCase());
+  const list = DB[sheet]; const i = list.findIndex(r=>r.id===row.id);
+  if (i>=0) list[i] = row; else list.push(row);
+  if (sheet==='Sprints') sortSprints();
+  render(); api({action:'upsert', sheet, row});
+}
+function removeRow(sheet, id){
+  DB[sheet] = DB[sheet].filter(r=>r.id!==id);
+  render(); api({action:'delete', sheet, id});
+}
+function setEstado(s, estado){
+  s.estado = estado;
+  if (estado==='Hecho' && !s.fechaHecho) s.fechaHecho = today();
+  if (estado!=='Hecho') s.fechaHecho = '';
+}
+
+/* ---------- render ---------- */
+function render(){
+  const cs = currentSprint();
+  $('#hdrSprint').innerHTML = cs
+    ? `<span class="dot"></span>${esc(cs.nombre)} · ${daysLeft(cs)}`
+    : `<span class="dot" style="background:#9ca3af"></span>Sin sprint activo`;
+  $('#banner').innerHTML = DEMO ? `<div class="banner"><span><b>Modo demostración.</b> Los datos son de ejemplo y los cambios se guardan solo en este navegador. Conecta tu Google Sheet para trabajar en equipo.</span><button onclick="openCfg()">Conectar hoja</button></div>` : '';
+  const views = {resumen:vResumen, tablero:vTablero, backlog:vBacklog, sprints:vSprints, daily:vDaily, resultados:vResultados};
+  $('#app').innerHTML = `<section class="view on">${views[VIEW]()}</section>`;
+  after[VIEW] && after[VIEW]();
+}
+function daysLeft(s){
+  const f = parseD(s.fin), t = parseD(today());
+  if (!f) return '';
+  const d = Math.round((f - t)/86400000);
+  return d > 1 ? `faltan ${d} días` : d === 1 ? 'falta 1 día' : d === 0 ? 'termina hoy' : 'finalizado';
+}
+
+/* ===== Resumen ===== */
+function vResumen(){
+  const cs = currentSprint();
+  const sp = cs ? DB.Backlog.filter(s=>s.sprint===cs.id) : [];
+  const spT = pts(sp), spD = pts(done(sp));
+  const allT = pts(DB.Backlog), allD = pts(done(DB.Backlog));
+  const lim = ymd(new Date(Date.now()-7*86400000));
+  const blk = DB.Daily.filter(d=>String(d.bloqueos).trim() && d.fecha>=lim);
+  const pct = (a,b)=> b? Math.round(a*100/b):0;
+  const hasPO = DB.Equipo.some(m=>m.rol==='Product Owner');
+  return `
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Sprint actual</div><div class="val">${cs?esc(cs.nombre):'—'}</div><div class="det">${cs?`${fmtD(cs.inicio)} – ${fmtD(cs.fin)} · ${daysLeft(cs)}`:'Crea un sprint'}</div></div>
+    <div class="kpi"><div class="lbl">Puntos del sprint</div><div class="val">${spD}<small> / ${spT}</small></div><div class="bar"><i style="width:${pct(spD,spT)}%"></i></div></div>
+    <div class="kpi"><div class="lbl">Avance del proyecto</div><div class="val">${pct(allD,allT)}<small>%</small></div><div class="det">${allD} de ${allT} puntos terminados</div></div>
+    <div class="kpi"><div class="lbl">Bloqueos (7 días)</div><div class="val" style="color:${blk.length?'var(--bad)':'var(--ok)'}">${blk.length}</div><div class="det">${blk.length?'Revisar en la Daily':'Sin bloqueos reportados'}</div></div>
+  </div>
+  ${cs&&cs.meta?`<div class="card" style="margin-top:16px"><span class="chip">Objetivo del sprint</span><h3 style="margin-top:8px">${esc(cs.meta)}</h3></div>`:''}
+  <div class="grid2">
+    <div class="card"><h3>Burndown del sprint</h3><p class="sub">Puntos pendientes por día · línea punteada = ritmo ideal</p><div class="chartbox"><canvas id="chBurn"></canvas></div></div>
+    <div class="card"><h3>Velocidad del equipo</h3><p class="sub">Puntos comprometidos vs. terminados por sprint</p><div class="chartbox"><canvas id="chVel"></canvas></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Avance por épica</h3><p class="sub">Cada épica corresponde a un objetivo específico</p>
+      ${DB.Epicas.map(e=>{ const l=DB.Backlog.filter(s=>s.epica===e.id), t=pts(l), d=pts(done(l));
+        return `<div class="ep"><b>${esc(e.nombre)} <span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.objetivo)}</span></b><span>${d}/${t} pts · ${pct(d,t)}%</span><div class="bar"><i style="width:${pct(d,t)}%;background:${e.color}"></i></div></div>`; }).join('')}
+    </div>
+    <div class="card"><h3>Equipo Scrum</h3><p class="sub">Haz clic en una persona para cambiar su rol</p>
+      ${DB.Equipo.map(m=>`<div class="member" style="cursor:pointer" onclick="openMember('${esc(m.id)}')"><div class="av" style="background:${memberColor(m.id)}">${esc(initials(m.nombre))}</div><div>${esc(m.nombre)}</div><span class="r chip" style="${m.rol==='Developer'?'background:#eef0f3;color:#4b5563':''}">${esc(m.rol)}</span></div>`).join('')}
+      ${!hasPO?`<div class="alert">⚠ Falta definir quién es el <b>Product Owner</b>. Scrum lo exige: es quien prioriza el backlog.</div>`:''}
+      <button class="btn sec" style="margin-top:12px" onclick="openMember()">+ Integrante</button>
+    </div>
+  </div>`;
+}
+function chartDefaults(){
+  if (!window.Chart) return false;
+  Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+  Chart.defaults.color = '#6b7280';
+  Chart.defaults.plugins.legend.labels.boxWidth = 10;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  return true;
+}
+function mkChart(id, conf){
+  if (charts[id]) charts[id].destroy();
+  const el = document.getElementById(id); if (!el || !chartDefaults()) return;
+  charts[id] = new Chart(el, conf);
+}
+const after = {
+  resumen(){
+    const cs = currentSprint();
+    if (cs){
+      const st = DB.Backlog.filter(s=>s.sprint===cs.id), T = pts(st);
+      const a = parseD(cs.inicio), b = parseD(cs.fin), t = today();
+      const days = []; for (let d=new Date(a); d<=b; d.setDate(d.getDate()+1)) days.push(ymd(d));
+      const n = Math.max(days.length-1,1);
+      mkChart('chBurn', {type:'line', data:{labels:days.map(fmtD), datasets:[
+        {label:'Ideal', data:days.map((_,i)=>+(T - T*i/n).toFixed(1)), borderColor:'#c9c3b5', borderDash:[6,5], pointRadius:0, borderWidth:2},
+        {label:'Real', data:days.map(d=> d<=t ? T - pts(st.filter(s=>s.estado==='Hecho' && s.fechaHecho && s.fechaHecho<=d)) : null), borderColor:'#2f5bea', backgroundColor:'rgba(47,91,234,.08)', fill:true, tension:.25, pointRadius:3, borderWidth:2.5}
+      ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#efece4'}}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:8}}}, plugins:{legend:{position:'bottom'}}}});
+    }
+    mkChart('chVel', {type:'bar', data:{labels:DB.Sprints.map(s=>s.nombre), datasets:[
+      {label:'Comprometidos', data:DB.Sprints.map(s=>pts(DB.Backlog.filter(x=>x.sprint===s.id))), backgroundColor:'#ddd8cc', borderRadius:6},
+      {label:'Terminados', data:DB.Sprints.map(s=>pts(done(DB.Backlog.filter(x=>x.sprint===s.id)))), backgroundColor:'#1f9d6b', borderRadius:6}
+    ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#efece4'}}, x:{grid:{display:false}}}, plugins:{legend:{position:'bottom'}}}});
+  },
+  tablero(){
+    document.querySelectorAll('.kc').forEach(c=>{
+      c.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('drag'); });
+      c.addEventListener('dragend', ()=>c.classList.remove('drag'));
+      c.addEventListener('click', ()=>openStory(c.dataset.id));
+    });
+    document.querySelectorAll('.col').forEach(col=>{
+      col.addEventListener('dragover', e=>{ e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', ()=>col.classList.remove('over'));
+      col.addEventListener('drop', e=>{
+        e.preventDefault(); col.classList.remove('over');
+        const s = DB.Backlog.find(x=>x.id===e.dataTransfer.getData('text/plain'));
+        if (s && s.estado!==col.dataset.estado){ setEstado(s, col.dataset.estado); save('Backlog', s); toast(`Movida a "${col.dataset.estado}"`); }
+      });
+    });
+  },
+  resultados(){
+    const D = DB.Diagnostico, has = k => D.some(a=>num(a[k])!==null);
+    const ds = [];
+    if (has('lineaBase')) ds.push({label:'Línea base', data:D.map(a=>num(a.lineaBase)), borderColor:'#e2711d', backgroundColor:'rgba(226,113,29,.15)', pointBackgroundColor:'#e2711d', borderWidth:2});
+    if (has('final')) ds.push({label:'Resultado final', data:D.map(a=>num(a.final)), borderColor:'#1f9d6b', backgroundColor:'rgba(31,157,107,.15)', pointBackgroundColor:'#1f9d6b', borderWidth:2});
+    ds.push({label:'Meta', data:D.map(a=>num(a.meta)), borderColor:'#2f5bea', borderDash:[6,4], backgroundColor:'transparent', pointRadius:2, borderWidth:2});
+    mkChart('chRadar', {type:'radar', data:{labels:D.map(a=>a.area), datasets:ds}, options:{maintainAspectRatio:false, scales:{r:{min:0, max:100, ticks:{stepSize:20, backdropColor:'transparent'}, grid:{color:'#e9e5db'}, angleLines:{color:'#e9e5db'}, pointLabels:{font:{size:12, weight:'600'}, color:'#2a3345'}}}, plugins:{legend:{position:'bottom'}}}});
+  }
+};
+
+/* ===== Tablero (Kanban) ===== */
+function vTablero(){
+  let list = DB.Backlog.filter(s=> (!ui.sprint || s.sprint===ui.sprint) && (!ui.epica || s.epica===ui.epica) && (!ui.resp || s.responsable===ui.resp));
+  const prioN = p => PRIOS.indexOf(p);
+  return `
+  <div class="toolbar">
+    <select onchange="ui.sprint=this.value;render()"><option value="">Todos los sprints</option>${opts(DB.Sprints, ui.sprint)}</select>
+    <select onchange="ui.epica=this.value;render()"><option value="">Todas las épicas</option>${opts(DB.Epicas, ui.epica)}</select>
+    <select onchange="ui.resp=this.value;render()"><option value="">Todo el equipo</option>${opts(DB.Equipo, ui.resp)}</select>
+    <span class="sp"></span>
+    <span class="sub" style="margin:0">Arrastra las tarjetas entre columnas · clic para editar</span>
+    <button class="btn" onclick="openStory()">+ Historia</button>
+  </div>
+  <div class="kanban">
+    ${ESTADOS.map((est,i)=>{ const cards = list.filter(s=>s.estado===est).sort((a,b)=>prioN(a.prioridad)-prioN(b.prioridad));
+      return `<div class="col" data-estado="${est}">
+        <div class="colh"><h3><span class="sd" style="background:${EST_COLORS[i]}"></span>${est}</h3><span class="n">${cards.length} · ${pts(cards)} pts</span></div>
+        ${cards.map(card).join('') || `<div class="empty">Suelta aquí una historia</div>`}
+      </div>`; }).join('')}
+  </div>`;
+}
+function card(s){
+  const e = epic(s.epica), m = member(s.responsable);
+  return `<div class="kc" draggable="true" data-id="${esc(s.id)}" style="border-left-color:${e.color}">
+    <span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.nombre)}</span>
+    <div class="t">${esc(s.titulo)}</div>
+    <div class="meta">
+      ${m?`<div class="av" style="background:${memberColor(m.id)}" title="${esc(m.nombre)}">${esc(initials(m.nombre))}</div>`:'<span>Sin asignar</span>'}
+      <span class="prio-${esc(s.prioridad)}">● ${esc(s.prioridad||'')}</span>
+      <span class="pts">${s.puntos} pts</span>
+    </div>
+  </div>`;
+}
+
+/* ===== Backlog ===== */
+function vBacklog(){
+  const q = ui.q.toLowerCase();
+  const list = DB.Backlog.filter(s=>(!ui.epica||s.epica===ui.epica) && (!q || (s.titulo+' '+s.historia).toLowerCase().includes(q)));
+  const sorder = id => { const i = DB.Sprints.findIndex(s=>s.id===id); return i<0?99:i; };
+  list.sort((a,b)=> sorder(a.sprint)-sorder(b.sprint) || PRIOS.indexOf(a.prioridad)-PRIOS.indexOf(b.prioridad));
+  return `
+  <div class="toolbar">
+    <select onchange="ui.epica=this.value;render()"><option value="">Todas las épicas</option>${opts(DB.Epicas, ui.epica)}</select>
+    <input type="search" placeholder="Buscar historia…" value="${esc(ui.q)}" oninput="ui.q=this.value;clearTimeout(window._qh);window._qh=setTimeout(()=>{render();const i=document.querySelector('.toolbar input[type=search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
+    <span class="sp"></span>
+    <span class="sub" style="margin:0">${list.length} historias · ${pts(list)} puntos</span>
+    <button class="btn sec" onclick="openEpic()">+ Épica</button>
+    <button class="btn" onclick="openStory()">+ Historia</button>
+  </div>
+  <div class="card tblwrap" style="padding:6px 8px">
+  <table>
+    <thead><tr><th>Historia</th><th>Épica</th><th>Sprint</th><th>Prioridad</th><th>Pts</th><th>Responsable</th><th>Estado</th></tr></thead>
+    <tbody>${list.map(s=>{ const e=epic(s.epica), sp=sprintOf(s.sprint), m=member(s.responsable);
+      return `<tr class="click" onclick="openStory('${esc(s.id)}')">
+        <td><b>${esc(s.titulo)}</b>${s.historia?`<div class="sub" style="margin:3px 0 0">${esc(s.historia)}</div>`:''}</td>
+        <td><span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.nombre)}</span></td>
+        <td>${sp?esc(sp.nombre):'<span class="sub">Backlog</span>'}</td>
+        <td class="prio-${esc(s.prioridad)}">● ${esc(s.prioridad)}</td>
+        <td><b>${s.puntos}</b></td>
+        <td>${m?esc(m.nombre.split(' ')[0]):'<span class="sub">—</span>'}</td>
+        <td><span class="est est-${ESTADOS.indexOf(s.estado)}">${esc(s.estado)}</span></td></tr>`; }).join('')}
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:16px"><h3>Épicas</h3><p class="sub">Clic para editar</p>
+    ${DB.Epicas.map(e=>`<span class="chip" style="cursor:pointer;margin:0 6px 6px 0;padding:5px 12px;background:${e.color}1a;color:${e.color}" onclick="openEpic('${esc(e.id)}')">${esc(e.objetivo)} · ${esc(e.nombre)}</span>`).join('')}
+  </div>`;
+}
+
+/* ===== Sprints y Retro ===== */
+function vSprints(){
+  const cs = currentSprint();
+  const rs = ui.retroSprint;
+  return `
+  <div class="toolbar"><h2 style="font-size:22px">Sprints</h2><span class="sp"></span><button class="btn" onclick="openSprint()">+ Sprint</button></div>
+  <div class="sgrid">
+    ${DB.Sprints.map(s=>{ const l=DB.Backlog.filter(x=>x.sprint===s.id), t=pts(l), d=pts(done(l)), p=t?Math.round(d*100/t):0;
+      return `<div class="card sc ${cs&&cs.id===s.id?'active':''}">
+        <span class="est st st-${esc(s.estado)}">${esc(s.estado)}</span>
+        <h3>${esc(s.nombre)}</h3>
+        <div class="dates">${fmtD(s.inicio)} – ${fmtD(s.fin)}</div>
+        <div class="goal">${esc(s.meta)||'<span class="sub">Sin objetivo definido</span>'}</div>
+        <div class="bar"><i style="width:${p}%"></i></div>
+        <div class="sub" style="margin:6px 0 10px">${d}/${t} puntos · ${l.length} historias</div>
+        <button class="btn sec" onclick="openSprint('${esc(s.id)}')">Editar</button>
+        <button class="btn sec" onclick="ui.retroSprint='${esc(s.id)}';render()">Ver retro</button>
+      </div>`; }).join('')}
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="toolbar" style="margin:0"><h3>Retrospectiva</h3>
+      <select onchange="ui.retroSprint=this.value;render()">${opts(DB.Sprints, rs)}</select>
+    </div>
+    <div class="retro">
+      ${RETRO.map(r=>{ const notes = DB.Retro.filter(n=>n.sprint===rs && n.tipo===r.k);
+        return `<div class="rcol ${r.k}"><h4>${r.t}</h4>
+          ${notes.map(n=>`<div class="note"><span>${esc(n.texto)}</span><button title="Eliminar" onclick="removeRow('Retro','${esc(n.id)}')">✕</button></div>`).join('')}
+          <form class="addrow" onsubmit="event.preventDefault();const v=this.t.value.trim();if(v)save('Retro',{id:'',sprint:'${esc(rs)}',tipo:'${r.k}',texto:v})">
+            <input name="t" type="text" placeholder="Agregar…"><button class="btn sec">+</button></form>
+        </div>`; }).join('')}
+    </div>
+  </div>`;
+}
+
+/* ===== Daily ===== */
+function vDaily(){
+  const byDay = {};
+  DB.Daily.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).slice(0,60).forEach(d=>{ (byDay[d.fecha]=byDay[d.fecha]||[]).push(d); });
+  return `
+  <div class="dgrid">
+    <div class="card"><h3>Daily Scrum asíncrona</h3><p class="sub">Responde 2 o 3 veces por semana. Si tienes un bloqueo, escríbelo para que el Scrum Master lo vea.</p>
+      <form class="stack" onsubmit="event.preventDefault();const f=new FormData(this);save('Daily',{id:'',fecha:f.get('fecha'),persona:f.get('persona'),hice:f.get('hice'),hare:f.get('hare'),bloqueos:f.get('bloqueos')});toast('Daily registrada')">
+        <div class="row2">
+          <label>Fecha<input type="date" name="fecha" value="${today()}" required></label>
+          <label>Integrante<select name="persona" required>${opts(DB.Equipo, store.get('scrum_me')||'')}</select></label>
+        </div>
+        <label>¿Qué hice desde la última daily?<textarea name="hice" rows="3" required></textarea></label>
+        <label>¿Qué haré hasta la próxima?<textarea name="hare" rows="3" required></textarea></label>
+        <label>¿Tengo algún bloqueo?<textarea name="bloqueos" rows="2" placeholder="Déjalo vacío si no hay"></textarea></label>
+        <button class="btn" style="width:100%">Registrar daily</button>
+      </form>
+    </div>
+    <div>
+      ${Object.keys(byDay).length ? Object.entries(byDay).map(([f,arr])=>`<div class="dday">${fmtDL(f)}</div>`+arr.map(d=>{ const m=member(d.persona);
+        return `<div class="dentry"><div class="av" style="background:${memberColor(d.persona)}">${esc(initials(m?m.nombre:'?'))}</div><div>
+          <b>${esc(m?m.nombre:'—')}</b> <button class="x" style="float:right" title="Eliminar" onclick="removeRow('Daily','${esc(d.id)}')">✕</button>
+          <div class="q" style="margin-top:6px">Hice</div><p>${esc(d.hice)}</p>
+          <div class="q">Haré</div><p>${esc(d.hare)}</p>
+          ${String(d.bloqueos).trim()?`<div class="blk">⚠ ${esc(d.bloqueos)}</div>`:''}
+        </div></div>`; }).join('')).join('') : `<div class="card empty">Todavía no hay dailies registradas.</div>`}
+    </div>
+  </div>`;
+}
+
+/* ===== DigComp e indicadores ===== */
+function semaforo(i){
+  const a = num(i.actual), m = num(i.meta);
+  if (a===null || !m) return {c:'#c9c3b5', p:0, t:'Sin medir'};
+  const r = a/m;
+  return r>=1 ? {c:'var(--ok)',p:100,t:'Cumplido'} : r>=.6 ? {c:'var(--warn)',p:r*100,t:'En riesgo'} : {c:'var(--bad)',p:r*100,t:'Crítico'};
+}
+function vResultados(){
+  return `
+  <div class="grid2" style="margin-top:0">
+    <div class="card"><h3>Competencias digitales · DigComp 2.2</h3><p class="sub">Porcentaje de logro promedio del grupo por área (0–100)</p>
+      <div class="chartbox" style="height:340px"><canvas id="chRadar"></canvas></div>
+    </div>
+    <div class="card"><h3>Resultados por área</h3><p class="sub">Escribe los valores. Usa solo promedios del grupo, nunca datos de un estudiante identificable.</p>
+      <div class="tblwrap"><table class="dtable"><thead><tr><th>Área</th><th>Línea base</th><th>Meta</th><th>Final</th></tr></thead><tbody>
+      ${DB.Diagnostico.map(a=>`<tr><td><b>${esc(a.area)}</b></td>
+        ${['lineaBase','meta','final'].map(k=>`<td><input type="number" min="0" max="100" value="${esc(a[k])}" onchange="updDiag('${esc(a.id)}','${k}',this.value)"></td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="toolbar" style="margin-bottom:4px"><h3>Indicadores de seguimiento</h3><span class="sp"></span><button class="btn sec" onclick="openInd()">+ Indicador</button></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Cumplido (≥100% de la meta)</span><span><i style="background:var(--warn)"></i>En riesgo (60–99%)</span><span><i style="background:var(--bad)"></i>Crítico (&lt;60%)</span><span><i style="background:#c9c3b5"></i>Sin medir</span></div>
+    ${DB.Indicadores.map(i=>{ const s=semaforo(i);
+      return `<div class="ind"><div class="sem" style="background:${s.c}" title="${s.t}"></div>
+        <div><span class="chip">${esc(i.objetivo)}</span> <span class="nm" style="cursor:pointer" onclick="openInd('${esc(i.id)}')">${esc(i.nombre)}</span><div class="bar"><i style="width:${Math.min(s.p,100)}%;background:${s.c}"></i></div></div>
+        <div class="vals"><input type="number" value="${esc(i.actual)}" placeholder="—" onchange="updInd('${esc(i.id)}',this.value)"> / ${esc(i.meta)} ${esc(i.unidad)}</div></div>`; }).join('')}
+  </div>`;
+}
+function updDiag(id,k,v){ const a=DB.Diagnostico.find(x=>x.id===id); a[k]=v===''?'':Number(v); save('Diagnostico', a); }
+function updInd(id,v){ const i=DB.Indicadores.find(x=>x.id===id); i.actual=v===''?'':Number(v); save('Indicadores', i); }
+
+/* ---------- diálogos ---------- */
+function openDialog(title, body, onSave, onDelete){
+  const d = $('#dlg');
+  d.innerHTML = `<form class="stack" id="dlgForm">
+    <div class="dh"><h2>${esc(title)}</h2><button type="button" class="x" style="font-size:20px" onclick="$('#dlg').close()">✕</button></div>
+    <div class="db">${body}</div>
+    <div class="df">${onDelete?'<button type="button" class="btn danger l" id="dlgDel">Eliminar</button>':''}
+      <button type="button" class="btn sec" onclick="$('#dlg').close()">Cancelar</button><button class="btn">Guardar</button></div></form>`;
+  $('#dlgForm').onsubmit = e => { e.preventDefault(); onSave(Object.fromEntries(new FormData(e.target))); d.close(); };
+  if (onDelete){ const b=$('#dlgDel'); b.onclick = () => { if (!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='¿Seguro? Clic para confirmar'; return; } onDelete(); d.close(); }; }
+  d.showModal();
+}
+function openStory(id){
+  const s = id ? Object.assign({}, DB.Backlog.find(x=>x.id===id)) : {id:'',epica:ui.epica||(DB.Epicas[0]||{}).id||'',titulo:'',historia:'',criterios:'',puntos:3,prioridad:'Media',estado:'Por hacer',sprint:ui.sprint||'',responsable:'',fechaHecho:''};
+  openDialog(id?'Editar historia':'Nueva historia de usuario', `
+    <label>Título<input type="text" name="titulo" required value="${esc(s.titulo)}"></label>
+    <label>Historia de usuario<textarea name="historia" rows="3" placeholder="Como [rol], quiero [necesidad], para [beneficio]">${esc(s.historia)}</textarea></label>
+    <label>Criterios de aceptación<textarea name="criterios" rows="2" placeholder="¿Cómo sabremos que está terminada?">${esc(s.criterios)}</textarea></label>
+    <div class="row3">
+      <label>Épica<select name="epica">${opts(DB.Epicas, s.epica)}</select></label>
+      <label>Puntos<select name="puntos">${opts(PUNTOS, s.puntos)}</select></label>
+      <label>Prioridad<select name="prioridad">${opts(PRIOS, s.prioridad)}</select></label>
+    </div>
+    <div class="row3">
+      <label>Estado<select name="estado">${opts(ESTADOS, s.estado)}</select></label>
+      <label>Sprint<select name="sprint"><option value="">Backlog (sin sprint)</option>${opts(DB.Sprints, s.sprint)}</select></label>
+      <label>Responsable<select name="responsable"><option value="">Sin asignar</option>${opts(DB.Equipo, s.responsable)}</select></label>
+    </div>`,
+    f => { const est = f.estado; Object.assign(s, f, {puntos:Number(f.puntos)}); s.estado=''; setEstado(s, est); save('Backlog', s); },
+    id ? () => removeRow('Backlog', id) : null);
+}
+function openSprint(id){
+  const last = DB.Sprints[DB.Sprints.length-1];
+  let ini = today(), fin = today();
+  if (!id && last && last.fin){ const a=parseD(last.fin); a.setDate(a.getDate()+1); ini=ymd(a); const b=new Date(a); b.setDate(b.getDate()+13); fin=ymd(b); }
+  const s = id ? Object.assign({}, sprintOf(id)) : {id:'', nombre:'Sprint '+DB.Sprints.length, inicio:ini, fin:fin, meta:'', estado:'Planeado'};
+  openDialog(id?'Editar sprint':'Nuevo sprint', `
+    <label>Nombre<input type="text" name="nombre" required value="${esc(s.nombre)}"></label>
+    <div class="row3">
+      <label>Inicio<input type="date" name="inicio" required value="${esc(s.inicio)}"></label>
+      <label>Fin<input type="date" name="fin" required value="${esc(s.fin)}"></label>
+      <label>Estado<select name="estado">${opts(['Planeado','Activo','Cerrado'], s.estado)}</select></label>
+    </div>
+    <label>Objetivo del sprint<textarea name="meta" rows="3">${esc(s.meta)}</textarea></label>`,
+    f => {
+      if (f.estado==='Activo') DB.Sprints.forEach(x=>{ if (x.id!==s.id && x.estado==='Activo'){ x.estado='Cerrado'; save('Sprints', x); } });
+      Object.assign(s, f); save('Sprints', s);
+      if (f.estado==='Activo') ui.sprint = s.id;
+    },
+    id ? () => removeRow('Sprints', id) : null);
+}
+function openEpic(id){
+  const e = id ? Object.assign({}, epic(id)) : {id:'', nombre:'', objetivo:'', color:AV_COLORS[DB.Epicas.length % AV_COLORS.length]};
+  openDialog(id?'Editar épica':'Nueva épica', `
+    <label>Nombre<input type="text" name="nombre" required value="${esc(e.nombre)}"></label>
+    <div class="row2">
+      <label>Objetivo asociado<input type="text" name="objetivo" placeholder="OE1, OE2…" value="${esc(e.objetivo)}"></label>
+      <label>Color<input type="color" name="color" value="${esc(e.color)}" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:10px"></label>
+    </div>`,
+    f => { Object.assign(e, f); save('Epicas', e); },
+    id ? () => removeRow('Epicas', id) : null);
+}
+function openMember(id){
+  const m = id ? Object.assign({}, member(id)) : {id:'', nombre:'', rol:'Developer'};
+  openDialog(id?'Editar integrante':'Nuevo integrante', `
+    <label>Nombre completo<input type="text" name="nombre" required value="${esc(m.nombre)}"></label>
+    <label>Rol Scrum<select name="rol">${opts(ROLES, m.rol)}</select></label>`,
+    f => { Object.assign(m, f); save('Equipo', m); },
+    id ? () => removeRow('Equipo', id) : null);
+}
+function openInd(id){
+  const i = id ? Object.assign({}, DB.Indicadores.find(x=>x.id===id)) : {id:'', objetivo:'OE1', nombre:'', meta:'', actual:'', unidad:'%'};
+  openDialog(id?'Editar indicador':'Nuevo indicador', `
+    <label>Nombre del indicador<input type="text" name="nombre" required value="${esc(i.nombre)}"></label>
+    <div class="row2">
+      <label>Objetivo<input type="text" name="objetivo" value="${esc(i.objetivo)}"></label>
+      <label>Unidad<input type="text" name="unidad" value="${esc(i.unidad)}"></label>
+    </div>
+    <div class="row2">
+      <label>Meta<input type="number" step="any" name="meta" required value="${esc(i.meta)}"></label>
+      <label>Valor actual<input type="number" step="any" name="actual" value="${esc(i.actual)}"></label>
+    </div>`,
+    f => { Object.assign(i, f, {meta:Number(f.meta), actual:f.actual===''?'':Number(f.actual)}); save('Indicadores', i); },
+    id ? () => removeRow('Indicadores', id) : null);
+}
+function openCfg(){
+  const c = cfg();
+  openDialog('Conexión con Google Sheets', `
+    <p class="sub" style="margin-top:0">Pega la URL de la aplicación web de Apps Script (termina en <code>/exec</code>). Déjala vacía para usar el modo demostración.</p>
+    <label>URL de la aplicación web<input type="url" name="apiUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c.apiUrl)}"></label>
+    <label>Clave de edición (opcional)<input type="password" name="clave" value="${esc(c.clave)}" placeholder="Solo si configuraste CLAVE en Apps Script"></label>
+    <label>¿Quién eres? (para la Daily)<select name="me"><option value="">—</option>${opts(DB.Equipo, store.get('scrum_me')||'')}</select></label>
+    ${DEMO?`<p class="sub">¿Quieres reiniciar los datos de ejemplo? <a href="#" onclick="store.del('scrum_demo');location.reload();return false">Restablecer demostración</a></p>`:''}`,
+    async f => { store.set('scrum_cfg', {apiUrl:f.apiUrl.trim(), clave:f.clave}); store.set('scrum_me', f.me); $('#app').innerHTML='<div class="loading">Conectando…</div>'; await load(); render(); toast(DEMO?'Modo demostración':'Conectado a la hoja ✓'); });
+}
+
+/* ---------- datos de demostración ---------- */
+function demoData(){
+  const B = (id,epica,titulo,puntos,prioridad,estado,sprint,extra={}) => Object.assign({id,epica,titulo,historia:'',criterios:'',puntos,prioridad,estado,sprint,responsable:'',fechaHecho:''},extra);
+  return {
+    Epicas:[
+      {id:'E0',nombre:'Documento académico',objetivo:'Entrega Proyecto I',color:'#5b6478'},
+      {id:'E1',nombre:'Caracterización',objetivo:'OE1',color:'#2f5bea'},
+      {id:'E2',nombre:'Evaluación DigComp 2.2',objetivo:'OE2',color:'#0f9d8a'},
+      {id:'E3',nombre:'Estrategia formativa',objetivo:'OE3',color:'#e2711d'},
+      {id:'E4',nombre:'Indicadores y seguimiento',objetivo:'OE4',color:'#9b4dca'}],
+    Sprints:[
+      {id:'S0',nombre:'Sprint 0',inicio:'2026-10-19',fin:'2026-11-01',meta:'Formular el problema, los objetivos y el alcance del proyecto',estado:'Cerrado'},
+      {id:'S1',nombre:'Sprint 1',inicio:'2026-11-02',fin:'2026-11-15',meta:'Tablero funcionando, marco teórico e instrumentos de caracterización listos',estado:'Activo'},
+      {id:'S2',nombre:'Sprint 2',inicio:'2026-11-16',fin:'2026-11-29',meta:'Metodología completa, instrumento DigComp y línea base',estado:'Planeado'},
+      {id:'S3',nombre:'Sprint 3',inicio:'2026-11-30',fin:'2026-12-13',meta:'Estrategia formativa, indicadores, cierre del documento y video',estado:'Planeado'}],
+    Equipo:[
+      {id:'P1',nombre:'Cindy Vanessa Arias Vega',rol:'Developer'},
+      {id:'P2',nombre:'Johan Leonardo Capera Villalba',rol:'Developer'},
+      {id:'P3',nombre:'Julieth Andrea Rivera Bolaños',rol:'Scrum Master'},
+      {id:'P4',nombre:'Luis Miguel Marín Rúa',rol:'Developer'},
+      {id:'P5',nombre:'Paula Carolina González González',rol:'Developer'}],
+    Backlog:[
+      B('H01','E0','Planteamiento del problema y pregunta de investigación',3,'Alta','Hecho','S0',{fechaHecho:'2026-10-27'}),
+      B('H02','E0','Objetivo general y objetivos específicos',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-28'}),
+      B('H03','E0','Justificación',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-29'}),
+      B('H04','E0','Alcance y limitaciones',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-31'}),
+      B('H05','E0','Ajustar pregunta y objetivos: de Jira a tablero Scrum propio',1,'Alta','Hecho','S1',{fechaHecho:'2026-11-03',responsable:'P3',historia:'Como equipo, queremos que el documento refleje la herramienta real, para que objetivos y metodología sean coherentes.',criterios:'Pregunta, objetivo general y OE1–OE4 sin mención a Jira.'}),
+      B('H06','E0','Marco referencial: antecedentes y marco teórico',8,'Alta','En progreso','S1',{responsable:'P5',historia:'Como lectora del proyecto, la directora quiere ver el sustento teórico (brecha digital, DigComp 2.2, Scrum), para validar la propuesta.',criterios:'Mínimo 5 antecedentes; cita Van Dijk, DigComp 2.2 y Guía Scrum 2020 en APA 7.'}),
+      B('H07','E0','Apartado "Marco de trabajo Scrum" en la metodología',3,'Alta','Por hacer','S1',{criterios:'Roles, eventos, artefactos y Definición de Hecho descritos.'}),
+      B('H08','E1','Montar el tablero Scrum (Sheets + Apps Script + GitHub Pages)',5,'Alta','En revisión','S1',{responsable:'P3',criterios:'Tablero publicado y conectado; todo el equipo puede mover tarjetas.'}),
+      B('H09','E1','Diseñar encuesta de acceso y hábitos de uso tecnológico',5,'Alta','En progreso','S1',{responsable:'P1',historia:'Como docente de tecnología, quiero conocer el acceso a dispositivos y conectividad de mis estudiantes, para ajustar la estrategia a sus condiciones reales.',criterios:'Encuesta validada por el equipo; sin datos que identifiquen a los estudiantes.'}),
+      B('H10','E1','Formatos de consentimiento y asentimiento informado',2,'Alta','Por hacer','S1',{criterios:'Cumple Ley 1581 de 2012 y Resolución 8430 de 1993.'}),
+      B('H11','E1','Gestionar autorización institucional del CEDID',2,'Alta','Por hacer','S1'),
+      B('H12','E0','Marco conceptual, contextual y legal',5,'Media','Por hacer','S2'),
+      B('H13','E0','Metodología: ruta, diseño, población y muestra',5,'Alta','Por hacer','S2'),
+      B('H14','E1','Aplicar la encuesta y construir la línea base',5,'Alta','Por hacer','S2'),
+      B('H15','E2','Instrumento práctico y rúbrica para las 5 áreas DigComp 2.2',8,'Alta','Por hacer','S2',{historia:'Como equipo, queremos medir habilidades con ejercicios y no solo con percepción, para tener una línea base confiable.',criterios:'Un ejercicio por área; rúbrica con niveles.'}),
+      B('H16','E2','Aplicar la evaluación y clasificar niveles por área',5,'Alta','Por hacer','S2'),
+      B('H17','E4','Definir indicadores, metas y fórmulas de cálculo',3,'Media','Por hacer','S2'),
+      B('H18','E3','Priorizar brechas y definir módulos por área DigComp',5,'Alta','Por hacer','S3'),
+      B('H19','E3','Diseñar talleres y recursos educativos',8,'Alta','Por hacer','S3'),
+      B('H20','E3','Estructurar la implementación en sprints formativos con estudiantes',3,'Media','Por hacer','S3'),
+      B('H21','E4','Configurar semáforo y reportes del tablero',3,'Media','Por hacer','S3'),
+      B('H22','E0','Cronograma por sprints y presupuesto',3,'Media','Por hacer','S3'),
+      B('H23','E0','Resumen, abstract, introducción y conclusiones',3,'Media','Por hacer','S3'),
+      B('H24','E0','Video de presentación',3,'Media','Por hacer','S3')],
+    Daily:[
+      {id:'D1',fecha:'2026-11-03',persona:'P3',hice:'Ajusté la pregunta y los objetivos para quitar Jira. Monté la hoja y el Apps Script del tablero.',hare:'Publicar el tablero en GitHub Pages y compartir el enlace con el grupo.',bloqueos:''},
+      {id:'D2',fecha:'2026-11-03',persona:'P1',hice:'Primer borrador de las preguntas de acceso a dispositivos.',hare:'Agregar preguntas de hábitos de uso y pasarla a Google Forms.',bloqueos:'Necesitamos saber cuántos estudiantes tiene grado octavo para calcular la muestra.'},
+      {id:'D3',fecha:'2026-11-02',persona:'P5',hice:'Recopilé 3 antecedentes nacionales sobre brecha digital escolar.',hare:'Buscar 2 antecedentes internacionales y empezar el marco teórico.',bloqueos:''}],
+    Retro:[
+      {id:'R1',sprint:'S0',tipo:'bien',texto:'Dividimos bien las secciones del documento'},
+      {id:'R2',sprint:'S0',tipo:'mejorar',texto:'Entregamos el avance sobre la hora'},
+      {id:'R3',sprint:'S0',tipo:'accion',texto:'Fijar entregas internas 2 días antes de la fecha real'}],
+    Diagnostico:[
+      {id:'A1',area:'Información y datos',lineaBase:48,meta:70,final:''},
+      {id:'A2',area:'Comunicación y colaboración',lineaBase:62,meta:75,final:''},
+      {id:'A3',area:'Creación de contenidos',lineaBase:35,meta:65,final:''},
+      {id:'A4',area:'Seguridad',lineaBase:30,meta:70,final:''},
+      {id:'A5',area:'Resolución de problemas',lineaBase:41,meta:65,final:''}],
+    Indicadores:[
+      {id:'I1',objetivo:'OE1',nombre:'Estudiantes caracterizados',meta:90,actual:'',unidad:'%'},
+      {id:'I2',objetivo:'OE1',nombre:'Consentimientos informados recibidos',meta:100,actual:'',unidad:'%'},
+      {id:'I3',objetivo:'OE2',nombre:'Estudiantes evaluados en las 5 áreas',meta:90,actual:'',unidad:'%'},
+      {id:'I4',objetivo:'OE3',nombre:'Módulos formativos diseñados',meta:5,actual:1,unidad:'módulos'},
+      {id:'I5',objetivo:'OE3',nombre:'Talleres planificados',meta:10,actual:'',unidad:'talleres'},
+      {id:'I6',objetivo:'OE4',nombre:'Indicadores con línea base definida',meta:100,actual:67,unidad:'%'}]
+  };
+}
+
+/* ---------- arranque ---------- */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); VIEW=b.dataset.v; render();
+});
+$('#btnCfg').onclick = openCfg;
+$('#btnReload').onclick = async ()=>{ $('#app').innerHTML='<div class="loading">Recargando…</div>'; await load(); render(); toast('Datos actualizados'); };
+(async ()=>{ await load(); render(); })();
+</script>
+</body>
+</html>
