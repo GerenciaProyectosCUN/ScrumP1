@@ -3,106 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablero Scrum · Competencias Digitales CEDID</title>
+<title>BrechaCero · Tablero Scrum</title>
+<meta name="description" content="BrechaCero: tablero Scrum del proyecto de estrategia formativa en competencias digitales · CEDID Ciudad Bolívar">
+<link rel="icon" id="favicon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --bg:#f4f2ec; --card:#ffffff; --ink:#18202e; --ink2:#2a3345; --muted:#6b7280; --line:#e4e0d6;
-  --accent:#2f5bea; --ok:#1f9d6b; --warn:#e0a106; --bad:#d64545; --soft:#faf9f5;
-  --r:14px; --shadow:0 1px 2px rgba(24,32,46,.06),0 4px 14px rgba(24,32,46,.05);
+  --navy:#0B1F44; --navy2:#13295A; --blue:#2563EB; --cyan:#06B6D4; --gray:#8F8FAC; --bg:#F8FAFC;
+  --ink:#0B1F44; --muted:#5B6680; --line:#E3E8F2; --card:#FFFFFF; --soft:#F1F5FB;
+  --ok:#10B981; --warn:#F59E0B; --bad:#EF4444;
+  --grad:linear-gradient(135deg,#2563EB 0%,#06B6D4 100%);
+  --r:16px; --shadow:0 1px 2px rgba(11,31,68,.05),0 8px 24px rgba(11,31,68,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
-h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;letter-spacing:-.01em}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+h1,h2,h3,h4,.brand-word,.kpi .val{font-family:Montserrat,Inter,sans-serif}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 
-/* Header */
-header{background:var(--ink);color:#fff;padding:22px 0 0}
-.hrow{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.brand small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#9fb0d0;font-weight:600}
-.brand h1{font-size:28px;font-weight:800;margin:4px 0 2px}
-.brand p{margin:0;color:#c7d0e0;font-size:13px}
+/* ===== Header ===== */
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;right:-120px;top:-160px;width:560px;height:420px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(37,99,235,.55),rgba(6,182,212,.18) 60%,transparent);pointer-events:none}
+header::after{content:"";position:absolute;left:-200px;bottom:-260px;width:600px;height:400px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(37,99,235,.25),transparent);pointer-events:none}
+.hrow{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;padding-top:22px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}
+.brand svg{width:56px;height:56px;flex:none}
+.brand-word{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.brand-word .c{background:linear-gradient(90deg,#3B82F6,#06B6D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:12.5px;color:#B7C3DD;margin-top:6px;max-width:620px}
+.brand-sub b{color:#fff;font-weight:600}
 .hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#26304a;border:1px solid #36425f;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
-.btn-ghost{background:transparent;border:1px solid #3d4967;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
-.btn-ghost:hover{background:#26304a}
-nav.tabs{display:flex;gap:2px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{background:none;border:0;color:#aab6cc;padding:12px 16px;cursor:pointer;font-weight:600;border-radius:10px 10px 0 0;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;backdrop-filter:blur(6px)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(6,182,212,.22)}
+.btn-ghost{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:500}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+nav.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;color:#A9B6D3;padding:12px 16px;cursor:pointer;font-weight:600;border-radius:12px 12px 0 0;white-space:nowrap;font-size:13.5px}
 nav.tabs button:hover{color:#fff}
-nav.tabs button.on{background:var(--bg);color:var(--ink)}
+nav.tabs button.on{background:var(--bg);color:var(--navy)}
+nav.tabs button .tag{font-size:10.5px;background:var(--cyan);color:var(--navy);border-radius:999px;padding:1px 7px;margin-left:6px;font-weight:700}
 
-.banner{background:#fff4d6;border:1px solid #f1d68a;color:#6b4e00;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.banner button{background:#6b4e00;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.banner{background:#FFF8E6;border:1px solid #F7DFA0;color:#7A5300;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
 
 main{padding:22px 0 40px}
-.view{display:none}
-.view.on{display:block;animation:fade .25s ease}
+.view{animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-.card h3{font-size:17px;font-weight:700}
-.sub{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin:3px 0 14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .chartbox{position:relative;height:260px}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EAF1FE;color:var(--blue)}
+.section-title{display:flex;align-items:center;gap:12px;margin:28px 0 4px}
+.section-title .n{width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Montserrat;font-size:14px;flex:none}
+.section-title h2{font-size:19px;font-weight:800}
+.section-desc{color:var(--muted);font-size:13px;margin:0 0 4px 42px;max-width:860px}
 
 /* KPIs */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
-.kpi .lbl{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.kpi .val{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;margin:4px 0 2px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.kpi .lbl{color:var(--muted);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:30px;font-weight:800;margin:4px 0 2px;color:var(--navy)}
 .kpi .val small{font-size:15px;color:var(--muted);font-weight:600}
 .kpi .det{font-size:12.5px;color:var(--muted)}
-.bar{height:8px;background:#ece8de;border-radius:999px;overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .4s}
+.bar{height:8px;background:#E8EDF6;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--grad);transition:width .5s}
 
-/* Epic progress */
+/* Hero (resumen) */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.hero .goal{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.hero .goal::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,182,212,.35),transparent)}
+.hero .goal .chip{background:rgba(6,182,212,.18);color:#7DE3F4}
+.hero .goal h3{font-size:19px;margin-top:10px;line-height:1.35;position:relative;z-index:1}
+.hero .goal p{color:#B7C3DD;font-size:12.5px;margin:10px 0 0;position:relative;z-index:1}
+.diag-cta{display:flex;flex-direction:column;justify-content:space-between}
+.diag-cta .big{font-family:Montserrat;font-weight:800;font-size:40px;color:var(--navy);line-height:1}
+.diag-cta button{align-self:flex-start;margin-top:12px}
+
+/* Epic progress / team */
 .ep{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:14px}
 .ep b{font-weight:600}
 .ep span{color:var(--muted);font-size:12.5px}
 .ep .bar{grid-column:1/-1;margin-top:4px}
-.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef1fb;color:var(--accent)}
-
-/* Team */
-.member{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.member:last-child{border-bottom:0}
+.member{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.member:last-of-type{border-bottom:0}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
 .member .r{margin-left:auto}
-.alert{background:#fdeceb;color:#9b2c2c;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-top:10px}
+.alert{background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-top:10px}
 
 /* Toolbar */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .toolbar .sp{flex:1}
 select,input[type=text],input[type=search],input[type=date],input[type=number],input[type=url],input[type=password],textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:none}
-select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,91,234,.12)}
-.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--ink2)}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:#fff;color:var(--bad);border:1px solid #f0c4c4}
+select:focus,input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:600;cursor:pointer}
+.btn:hover{background:#1D4ED8}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.sec:hover{background:var(--soft)}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #F5C2C2}
 .btn.danger.arm{background:var(--bad);color:#fff}
 
 /* Kanban */
 .kanban{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;align-items:start}
-.col{background:#ebe7dd;border-radius:var(--r);padding:10px;min-height:300px;transition:background .15s}
-.col.over{background:#dfe6fb}
+.col{background:#EEF2F8;border-radius:var(--r);padding:10px;min-height:300px;transition:background .15s}
+.col.over{background:#DCE7FD}
 .colh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
 .colh h3{font-size:14px;display:flex;align-items:center;gap:8px}
 .colh .n{font-size:12px;color:var(--muted);font-weight:600}
 .colh .sd{width:10px;height:10px;border-radius:3px}
-.kc{background:#fff;border-radius:11px;padding:11px 12px 10px;margin-bottom:9px;border-left:4px solid #999;box-shadow:var(--shadow);cursor:grab;transition:transform .12s, box-shadow .12s}
-.kc:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(24,32,46,.1)}
+.kc{background:#fff;border-radius:12px;padding:11px 12px 10px;margin-bottom:9px;border-left:4px solid #999;box-shadow:var(--shadow);cursor:grab;transition:transform .12s,box-shadow .12s}
+.kc:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(11,31,68,.12)}
 .kc.drag{opacity:.4}
-.kc .t{font-weight:600;font-size:13.5px;margin:4px 0 8px}
+.kc .t{font-weight:600;font-size:13.5px;margin:5px 0 8px}
 .kc .meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
-.kc .meta .pts{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--ink)}
+.kc .meta .pts{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--navy)}
 .kc .av{width:24px;height:24px;font-size:10px}
-.prio-Alta{color:var(--bad)} .prio-Media{color:var(--warn)} .prio-Baja{color:var(--ok)}
-.empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 6px;border:1.5px dashed #cfc9bb;border-radius:10px}
+.prio-Alta{color:var(--bad)}.prio-Media{color:var(--warn)}.prio-Baja{color:var(--ok)}
+.empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 6px;border:1.5px dashed #C9D3E4;border-radius:10px}
 
 /* Table */
 table{width:100%;border-collapse:collapse}
@@ -111,73 +140,100 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr.click{cursor:pointer}
 tr.click:hover td{background:var(--soft)}
 .est{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.est-0{background:#eef0f3;color:#4b5563}.est-1{background:#e6edff;color:#2f5bea}.est-2{background:#fff2d1;color:#8a6100}.est-3{background:#dcf5ea;color:#167a52}
+.est-0{background:#EEF1F6;color:#4B5563}.est-1{background:#E6EEFE;color:#2563EB}.est-2{background:#FFF3D6;color:#8A5A00}.est-3{background:#DDF6EE;color:#08775A}
 .tblwrap{overflow-x:auto}
 
 /* Sprints */
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .sc{position:relative}
-.sc .st{position:absolute;top:16px;right:16px}
+.sc .st{position:absolute;top:18px;right:18px}
 .sc .dates{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
-.sc .goal{font-size:13px;min-height:38px}
-.sc.active{border:2px solid var(--accent)}
-.st-Activo{background:#e6edff;color:var(--accent)}.st-Cerrado{background:#dcf5ea;color:#167a52}.st-Planeado{background:#eef0f3;color:#4b5563}
+.sc .goal{font-size:13px;min-height:58px}
+.sc.active{border:2px solid var(--blue)}
+.st-Activo{background:#E6EEFE;color:var(--blue)}.st-Cerrado{background:#DDF6EE;color:#08775A}.st-Planeado{background:#EEF1F6;color:#4B5563}
 .retro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
 .rcol h4{margin:0 0 8px;font-size:13.5px}
-.note{background:#fffbe8;border:1px solid #f2e3a6;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;display:flex;gap:8px;justify-content:space-between}
-.rcol.mejorar .note{background:#fff0ee;border-color:#f6cfc8}
-.rcol.accion .note{background:#eaf6ff;border-color:#c3def5}
+.note{background:#EEF6FF;border:1px solid #CFE0FB;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;display:flex;gap:8px;justify-content:space-between}
+.rcol.mejorar .note{background:#FFF3F0;border-color:#F8D2C8}
+.rcol.accion .note{background:#E8FAFD;border-color:#BDEBF4}
 .note button,.x{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 2px}
 .addrow{display:flex;gap:6px}
 .addrow input{flex:1;min-width:0}
 
 /* Daily */
 .dgrid{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
-form.stack label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+form.stack label{display:block;font-size:12.5px;font-weight:600;color:var(--navy2);margin-bottom:10px}
 form.stack label>input,form.stack label>select,form.stack label>textarea{display:block;width:100%;margin-top:5px;font-weight:400}
-.dday{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;margin:14px 0 8px;font-size:15px}
+.dday{font-family:Montserrat;font-weight:700;margin:14px 0 8px;font-size:15px;text-transform:capitalize}
 .dentry{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .dentry .q{font-size:12px;color:var(--muted);font-weight:600}
 .dentry p{margin:0 0 6px}
-.dentry .blk{background:#fdeceb;color:#9b2c2c;border-radius:8px;padding:6px 9px;font-size:13px}
+.dentry .blk{background:#FDECEC;color:#9B1C1C;border-radius:8px;padding:6px 9px;font-size:13px}
+
+/* Diagnóstico */
+.dist{margin:0;padding:0;list-style:none}
+.dist li{display:grid;grid-template-columns:minmax(120px,1.25fr) 1fr 46px;gap:10px;align-items:center;padding:5px 0;font-size:12.8px}
+.dist li .lab{color:var(--navy2)}
+.dist li .track{height:10px;background:#E8EDF6;border-radius:999px;overflow:hidden}
+.dist li .track i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.dist li .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.dist li.hi .track i{background:linear-gradient(90deg,#0B1F44,#2563EB)}
+.qcard h4{font-size:14px;font-weight:700;line-height:1.35}
+.qcard .sub{margin-bottom:10px}
+.stack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#E8EDF6}
+.stack i{display:block;height:100%}
+.freq-row{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:12px;align-items:center;padding:6px 0;font-size:12.8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.areas .arow{display:grid;grid-template-columns:1fr 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.areas .arow:last-child{border-bottom:0}
+.areas .arow b{font-size:13px}
+.areas .arow .pct{font-family:Montserrat;font-weight:800;font-size:18px;text-align:right;color:var(--navy)}
+.prior{background:#E8FAFD;border:1px solid #BDEBF4;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:#EEF4FF;border:1px solid #D3E1FC;border-radius:12px;padding:12px 14px;font-size:12.8px;color:var(--navy2)}
+.privacy svg{flex:none;margin-top:1px}
 
 /* Resultados */
 .dtable input{width:74px;padding:6px 8px}
-.ind{display:grid;grid-template-columns:auto 1fr 190px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ind{display:grid;grid-template-columns:auto 1fr 200px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ind:last-child{border-bottom:0}
 .sem{width:14px;height:14px;border-radius:50%}
 .ind .nm{font-weight:600}
 .ind .vals{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;color:var(--muted)}
 .ind .vals input{width:70px;padding:5px 8px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
 /* Dialog */
-dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(24,32,46,.5)}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 30px 80px rgba(11,31,68,.35)}
+dialog::backdrop{background:rgba(11,31,68,.55)}
 .dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.dh h2{font-size:20px}
+.dh h2{font-size:19px;font-weight:800}
 .db{padding:18px 22px;max-height:65vh;overflow:auto}
 .df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
 .df .l{margin-right:auto}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .row2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
 .toast.on{opacity:1;transform:translateX(-50%)}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+footer b{color:var(--navy)}
 .loading{padding:60px;text-align:center;color:var(--muted)}
 
 @media (max-width:1000px){
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .grid2,.dgrid{grid-template-columns:1fr}
+  .grid2,.grid3,.dgrid,.hero{grid-template-columns:1fr}
   .kanban{grid-template-columns:repeat(4,260px);overflow-x:auto;padding-bottom:8px}
   .retro{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .kpis{grid-template-columns:1fr}
   .row3,.row2{grid-template-columns:1fr}
-  .brand h1{font-size:22px}
+  .brand-word{font-size:24px}
+  .brand svg{width:44px;height:44px}
+}
+@media print{
+  header nav,.hright,.banner,.toolbar button{display:none!important}
+  body{background:#fff}
 }
 </style>
 </head>
@@ -187,9 +243,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
   <div class="wrap">
     <div class="hrow">
       <div class="brand">
-        <small>Proyecto I · Especialización en Gerencia de Proyectos</small>
-        <h1>Tablero Scrum · Competencias Digitales</h1>
-        <p>Plan estratégico para reducir la brecha tecnológica · Grado 8.° · IE CEDID Ciudad Bolívar</p>
+        <span id="logoHeader"></span>
+        <div>
+          <div class="brand-word">Brecha<span class="c">Cero</span></div>
+          <div class="brand-sub"><b>Tablero Scrum</b> · Estrategia formativa en competencias digitales para estudiantes de octavo grado · CEDID Ciudad Bolívar</div>
+        </div>
       </div>
       <div class="hright">
         <span class="pill" id="hdrSprint"><span class="dot"></span>Cargando…</span>
@@ -203,17 +261,18 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
       <button data-v="backlog">Product Backlog</button>
       <button data-v="sprints">Sprints y retro</button>
       <button data-v="daily">Daily</button>
-      <button data-v="resultados">DigComp e indicadores</button>
+      <button data-v="diagnostico">Diagnóstico <span class="tag" id="tagN">—</span></button>
+      <button data-v="resultados">Línea base e indicadores</button>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
   <div id="banner"></div>
-  <main id="app"><div class="loading">Cargando tablero…</div></main>
+  <main id="app"><div class="loading">Cargando BrechaCero…</div></main>
 </div>
 
-<footer>Tablero Scrum propio · Google Sheets + Apps Script + GitHub Pages · Desarrollado por Hope – Julieth Rivera</footer>
+<footer><b>BrechaCero</b> · Proyecto I · Especialización en Gerencia de Proyectos · Google Sheets + Apps Script + GitHub Pages · Desarrollado por Hope – Julieth Rivera</footer>
 
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast"></div>
@@ -221,20 +280,505 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 <script>
 /* =========================================================
    CONFIGURACIÓN
-   Pega aquí la URL de tu Web App de Apps Script (termina en /exec)
+   Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec)
    o configúrala desde el botón ⚙ Conexión.
    ========================================================= */
-const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxSb9-L0ItMk7D5iYoNpMFC0uhMKZNy18iqC6H-dDQMfLAe5At9PuiRPXOVae2hT6o5PQ/exec';
+const API_URL_DEFAULT = '';
+
+/* ---------- Logo BrechaCero (SVG) ---------- */
+function logoSVG(id, mono){
+  const g1 = mono ? 'currentColor' : `url(#${id}r)`, g2 = mono ? 'currentColor' : `url(#${id}a)`;
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrechaCero">
+  <defs>
+    <linearGradient id="${id}r" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#2563EB"/><stop offset="1" stop-color="#22B8E6"/></linearGradient>
+    <linearGradient id="${id}a" x1="14" y1="50" x2="58" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06D4F0"/></linearGradient>
+  </defs>
+  <path d="M51.81 29.22A20 20 0 0 1 22.61 49.66" fill="none" stroke="${g1}" stroke-width="10"/>
+  <path d="M14.34 41.39A20 20 0 0 1 36.16 12.44" fill="none" stroke="${g1}" stroke-width="10"/>
+  <path d="M13.5 50.5 L47 17" stroke="${g2}" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M59 5 L55 21.5 L42.5 9 Z" fill="${g2}" stroke="${g2}" stroke-width="2" stroke-linejoin="round"/>
+</svg>`;
+}
+
+const SEED = {
+  "Epicas": [
+    {
+      "id": "E0",
+      "nombre": "Documento académico",
+      "objetivo": "ACA",
+      "color": "#8F8FAC"
+    },
+    {
+      "id": "E1",
+      "nombre": "Diagnóstico",
+      "objetivo": "OE1",
+      "color": "#2563EB"
+    },
+    {
+      "id": "E2",
+      "nombre": "Análisis DigComp 3.0",
+      "objetivo": "OE2",
+      "color": "#06B6D4"
+    },
+    {
+      "id": "E3",
+      "nombre": "Estrategia formativa",
+      "objetivo": "OE3",
+      "color": "#6366F1"
+    },
+    {
+      "id": "E4",
+      "nombre": "Factibilidad y validación",
+      "objetivo": "OE4",
+      "color": "#0B1F44"
+    }
+  ],
+  "Sprints": [
+    {
+      "id": "S0",
+      "nombre": "Sprint 0 · ACA 1",
+      "inicio": "2026-10-19",
+      "fin": "2026-11-01",
+      "meta": "Formular el problema, los objetivos, la justificación y el alcance (ACA 1)",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "S1",
+      "nombre": "Sprint 1",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-15",
+      "meta": "Ajustar el ACA 1 según la docente, montar BrechaCero y diseñar la encuesta de caracterización",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "S2",
+      "nombre": "Sprint 2 · ACA 2",
+      "inicio": "2026-11-16",
+      "fin": "2026-11-29",
+      "meta": "Entregar el marco referencial (ACA 2) y aplicar la encuesta de caracterización",
+      "estado": "Activo"
+    },
+    {
+      "id": "S3",
+      "nombre": "Sprint 3",
+      "inicio": "2026-11-30",
+      "fin": "2026-12-13",
+      "meta": "Metodología, análisis de la encuesta y prueba práctica DigComp",
+      "estado": "Planeado"
+    },
+    {
+      "id": "S4",
+      "nombre": "Sprint 4",
+      "inicio": "2026-12-14",
+      "fin": "2026-12-27",
+      "meta": "Diseño de la estrategia formativa, factibilidad y protocolo de validación",
+      "estado": "Planeado"
+    }
+  ],
+  "Equipo": [
+    {
+      "id": "P1",
+      "nombre": "Cindy Vanessa Arias Vega",
+      "rol": "Developer"
+    },
+    {
+      "id": "P2",
+      "nombre": "Johan Leonardo Capera Villalba",
+      "rol": "Developer"
+    },
+    {
+      "id": "P3",
+      "nombre": "Julieth Andrea Rivera Bolaños",
+      "rol": "Scrum Master"
+    },
+    {
+      "id": "P4",
+      "nombre": "Luis Miguel Marín Rúa",
+      "rol": "Developer"
+    },
+    {
+      "id": "P5",
+      "nombre": "Paula Carolina González González",
+      "rol": "Developer"
+    }
+  ],
+  "Backlog": [
+    {
+      "id": "H01",
+      "epica": "E0",
+      "titulo": "Planteamiento del problema y pregunta de investigación",
+      "puntos": 3,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S0",
+      "fechaHecho": "2026-10-27"
+    },
+    {
+      "id": "H02",
+      "epica": "E0",
+      "titulo": "Objetivo general y objetivos específicos",
+      "puntos": 2,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S0",
+      "fechaHecho": "2026-10-28"
+    },
+    {
+      "id": "H03",
+      "epica": "E0",
+      "titulo": "Justificación",
+      "puntos": 2,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S0",
+      "fechaHecho": "2026-10-29"
+    },
+    {
+      "id": "H04",
+      "epica": "E0",
+      "titulo": "Alcance y limitaciones",
+      "puntos": 2,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S0",
+      "fechaHecho": "2026-10-31"
+    },
+    {
+      "id": "H05",
+      "epica": "E0",
+      "titulo": "Ajustar el ACA 1 según las observaciones de la docente",
+      "historia": "Como equipo, queremos incorporar la retroalimentación de la docente, para que el título, la pregunta y los objetivos sean coherentes con un proyecto de diseño.",
+      "criterios": "Nuevo título, pregunta y OE1–OE4 ajustados; Scrum diferenciado del uso pedagógico.",
+      "puntos": 3,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S1",
+      "fechaHecho": "2026-11-06"
+    },
+    {
+      "id": "H06",
+      "epica": "E1",
+      "titulo": "Montar BrechaCero (Sheets + Apps Script + GitHub Pages)",
+      "criterios": "Tablero publicado y conectado; todo el equipo puede mover tarjetas.",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S1",
+      "fechaHecho": "2026-11-09"
+    },
+    {
+      "id": "H07",
+      "epica": "E1",
+      "titulo": "Diseñar la encuesta de caracterización (20 preguntas)",
+      "historia": "Como docente de tecnología, quiero conocer el acceso, los hábitos de uso y la autopercepción DigComp de mis estudiantes, para ajustar la estrategia a sus condiciones reales.",
+      "criterios": "Encuesta anónima organizada por las fases de acceso de Van Dijk y las 5 áreas de DigComp 3.0.",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S1",
+      "fechaHecho": "2026-11-13"
+    },
+    {
+      "id": "H08",
+      "epica": "E0",
+      "titulo": "Definir el nombre y la línea gráfica de BrechaCero",
+      "puntos": 1,
+      "prioridad": "Baja",
+      "estado": "Hecho",
+      "sprint": "S1",
+      "fechaHecho": "2026-11-14"
+    },
+    {
+      "id": "H09",
+      "epica": "E0",
+      "titulo": "Antecedentes: 8 estudios recientes con análisis crítico",
+      "criterios": "Mínimo 8 referentes académicos 2022–2025, aportes, tendencias y vacío.",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-19"
+    },
+    {
+      "id": "H10",
+      "epica": "E0",
+      "titulo": "Marco teórico: DigComp 3.0, Van Dijk y Scrum",
+      "criterios": "Teorías articuladas con el problema, los objetivos y el instrumento.",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-22"
+    },
+    {
+      "id": "H11",
+      "epica": "E0",
+      "titulo": "Marco conceptual",
+      "puntos": 2,
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-23"
+    },
+    {
+      "id": "H12",
+      "epica": "E0",
+      "titulo": "Marco contextual: CEDID y localidad de Ciudad Bolívar",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-25"
+    },
+    {
+      "id": "H13",
+      "epica": "E0",
+      "titulo": "Marco legal",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-26"
+    },
+    {
+      "id": "H14",
+      "epica": "E0",
+      "titulo": "Verificar y unificar referencias en APA 7",
+      "puntos": 2,
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "sprint": "S2",
+      "fechaHecho": "2026-11-29"
+    },
+    {
+      "id": "H15",
+      "epica": "E1",
+      "titulo": "Aplicar la encuesta de caracterización a los estudiantes",
+      "criterios": "Respuestas consolidadas en la hoja; resultados visibles solo de forma agregada.",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "En progreso",
+      "sprint": "S2"
+    },
+    {
+      "id": "H16",
+      "epica": "E0",
+      "titulo": "Subir el ACA 2 a la plataforma de la universidad",
+      "puntos": 1,
+      "prioridad": "Alta",
+      "estado": "En revisión",
+      "sprint": "S2"
+    },
+    {
+      "id": "H17",
+      "epica": "E0",
+      "titulo": "Metodología: enfoque, diseño, población y muestra",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H18",
+      "epica": "E1",
+      "titulo": "Analizar los resultados de la encuesta y construir la línea base (OE1)",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H19",
+      "epica": "E2",
+      "titulo": "Diseñar la prueba práctica DigComp y su rúbrica",
+      "historia": "Como equipo, queremos observar lo que los estudiantes efectivamente saben hacer, para contrastarlo con su autopercepción.",
+      "criterios": "Un ejercicio por área de DigComp 3.0 con rúbrica de niveles.",
+      "puntos": 8,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H20",
+      "epica": "E1",
+      "titulo": "Documentar autorización institucional y consentimientos (anexos)",
+      "criterios": "Formatos sin datos personales, conforme a la Ley 1581 de 2012.",
+      "puntos": 2,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H21",
+      "epica": "E0",
+      "titulo": "Resumen, abstract e introducción",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H22",
+      "epica": "E0",
+      "titulo": "Cronograma por sprints y presupuesto",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Por hacer",
+      "sprint": "S3"
+    },
+    {
+      "id": "H23",
+      "epica": "E2",
+      "titulo": "Analizar competencias por área y priorizar necesidades formativas (OE2)",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    },
+    {
+      "id": "H24",
+      "epica": "E3",
+      "titulo": "Diseñar componentes, actividades y recursos de la estrategia (OE3)",
+      "puntos": 8,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    },
+    {
+      "id": "H25",
+      "epica": "E3",
+      "titulo": "Definir mecanismos de seguimiento e indicadores de la estrategia",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    },
+    {
+      "id": "H26",
+      "epica": "E4",
+      "titulo": "Evaluar la factibilidad: acceso, infraestructura y acompañamiento docente (OE4)",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    },
+    {
+      "id": "H27",
+      "epica": "E4",
+      "titulo": "Elaborar el protocolo de validación para una eventual prueba piloto",
+      "puntos": 5,
+      "prioridad": "Alta",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    },
+    {
+      "id": "H28",
+      "epica": "E0",
+      "titulo": "Video de presentación",
+      "puntos": 3,
+      "prioridad": "Media",
+      "estado": "Por hacer",
+      "sprint": "S4"
+    }
+  ],
+  "Diagnostico": [
+    {
+      "id": "A1",
+      "area": "Búsqueda y gestión de información",
+      "lineaBase": "",
+      "meta": 70,
+      "final": ""
+    },
+    {
+      "id": "A2",
+      "area": "Comunicación y colaboración",
+      "lineaBase": "",
+      "meta": 70,
+      "final": ""
+    },
+    {
+      "id": "A3",
+      "area": "Creación de contenidos",
+      "lineaBase": "",
+      "meta": 70,
+      "final": ""
+    },
+    {
+      "id": "A4",
+      "area": "Seguridad, bienestar y uso responsable",
+      "lineaBase": "",
+      "meta": 70,
+      "final": ""
+    },
+    {
+      "id": "A5",
+      "area": "Identificación y resolución de problemas",
+      "lineaBase": "",
+      "meta": 70,
+      "final": ""
+    }
+  ],
+  "Indicadores": [
+    {
+      "id": "I1",
+      "objetivo": "OE1",
+      "nombre": "Instrumentos de diagnóstico aplicados (encuesta y prueba práctica)",
+      "meta": 2,
+      "actual": 1,
+      "unidad": "instrumentos"
+    },
+    {
+      "id": "I2",
+      "objetivo": "OE1",
+      "nombre": "Estudiantes de grado octavo caracterizados",
+      "meta": 90,
+      "actual": "",
+      "unidad": "%"
+    },
+    {
+      "id": "I3",
+      "objetivo": "OE2",
+      "nombre": "Áreas DigComp 3.0 con línea base de desempeño",
+      "meta": 5,
+      "actual": "",
+      "unidad": "áreas"
+    },
+    {
+      "id": "I4",
+      "objetivo": "OE3",
+      "nombre": "Componentes de la estrategia diseñados",
+      "meta": 4,
+      "actual": "",
+      "unidad": "componentes"
+    },
+    {
+      "id": "I5",
+      "objetivo": "OE4",
+      "nombre": "Criterios de factibilidad evaluados",
+      "meta": 3,
+      "actual": "",
+      "unidad": "criterios"
+    },
+    {
+      "id": "I6",
+      "objetivo": "OE4",
+      "nombre": "Protocolo de validación elaborado",
+      "meta": 1,
+      "actual": "",
+      "unidad": "protocolo"
+    }
+  ]
+};
 
 const ESTADOS = ['Por hacer','En progreso','En revisión','Hecho'];
-const EST_COLORS = ['#9ca3af','#2f5bea','#e0a106','#1f9d6b'];
+const EST_COLORS = ['#8F8FAC','#2563EB','#F59E0B','#10B981'];
 const PUNTOS = [1,2,3,5,8,13];
 const PRIOS = ['Alta','Media','Baja'];
 const ROLES = ['Product Owner','Scrum Master','Developer'];
 const RETRO = [{k:'bien',t:'¿Qué funcionó?'},{k:'mejorar',t:'¿Qué mejorar?'},{k:'accion',t:'Acciones para el próximo sprint'}];
-const AV_COLORS = ['#2f5bea','#0f9d8a','#e2711d','#9b4dca','#d64545','#5b6478','#1f9d6b'];
+const AV_COLORS = ['#2563EB','#06B6D4','#6366F1','#0B1F44','#0EA5E9','#8F8FAC','#10B981'];
 
-let DB = null, DEMO = true, VIEW = 'resumen';
+let DB = null, ENC = null, DEMO = true, VIEW = 'resumen';
 const charts = {};
 const ui = { sprint:null, epica:'', resp:'', q:'', retroSprint:null };
 
@@ -262,10 +806,11 @@ const opts = (list, val, lbl) => list.map(o => {
 const initials = n => String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const memberColor = id => { const i = DB.Equipo.findIndex(m=>m.id===id); return AV_COLORS[(i<0?0:i) % AV_COLORS.length]; };
 const member = id => DB.Equipo.find(m=>m.id===id);
-const epic = id => DB.Epicas.find(e=>e.id===id) || {nombre:'Sin épica',color:'#999'};
+const epic = id => DB.Epicas.find(e=>e.id===id) || {nombre:'Sin épica',color:'#999',objetivo:''};
 const sprintOf = id => DB.Sprints.find(s=>s.id===id);
 const pts = list => list.reduce((a,s)=>a+(num(s.puntos)||0),0);
 const done = list => list.filter(s=>s.estado==='Hecho');
+const pct = (a,b) => b ? Math.round(a*100/b) : 0;
 
 function currentSprint(){
   const act = DB.Sprints.find(s=>s.estado==='Activo');
@@ -274,9 +819,7 @@ function currentSprint(){
   return DB.Sprints.find(s=>s.inicio<=t && s.fin>=t) || DB.Sprints[DB.Sprints.length-1] || null;
 }
 const sortSprints = () => DB.Sprints.sort((a,b)=>String(a.inicio).localeCompare(String(b.inicio)));
-
-/* ---------- configuración ---------- */
-function cfg(){ return Object.assign({apiUrl:API_URL_DEFAULT, clave:''}, store.get('scrum_cfg')||{}); }
+function cfg(){ return Object.assign({apiUrl:API_URL_DEFAULT, clave:''}, store.get('bc_cfg')||{}); }
 
 /* ---------- datos ---------- */
 async function load(){
@@ -286,30 +829,37 @@ async function load(){
       const r = await fetch(c.apiUrl + (c.apiUrl.includes('?')?'&':'?') + 't=' + Date.now());
       const j = await r.json();
       if(!j.ok) throw new Error(j.error||'Error');
-      DB = normalize(j.data); DEMO = false;
+      DB = normalize(j.data); ENC = j.encuesta || null; DEMO = false;
     }catch(e){
       console.error(e);
       toast('No se pudo conectar con la hoja. Mostrando demostración.');
-      DB = normalize(store.get('scrum_demo') || demoData()); DEMO = true;
+      DB = normalize(store.get('bc_demo') || JSON.parse(JSON.stringify(SEED))); ENC = demoEncuesta(); DEMO = true;
     }
   } else {
-    DB = normalize(store.get('scrum_demo') || demoData()); DEMO = true;
+    DB = normalize(store.get('bc_demo') || demoData()); ENC = demoEncuesta(); DEMO = true;
   }
   sortSprints();
   const cs = currentSprint();
   if (!ui.sprint) ui.sprint = cs ? cs.id : '';
   if (!ui.retroSprint) ui.retroSprint = cs ? cs.id : '';
 }
+async function reloadEncuesta(){
+  const c = cfg();
+  if (DEMO || !c.apiUrl){ toast('En modo demostración la encuesta usa datos de ejemplo'); return; }
+  try{
+    const r = await fetch(c.apiUrl + (c.apiUrl.includes('?')?'&':'?') + 'solo=encuesta&fresh=1&t=' + Date.now());
+    const j = await r.json(); ENC = j.encuesta || null; render(); toast('Diagnóstico actualizado');
+  }catch(e){ toast('No se pudo actualizar la encuesta'); }
+}
 function normalize(d){
   const out = {};
   ['Backlog','Epicas','Sprints','Equipo','Daily','Retro','Diagnostico','Indicadores'].forEach(k=>{
-    out[k] = (d[k]||[]).map(r=>{ const o={}; Object.keys(r).forEach(f=>o[f]= r[f]===null||r[f]===undefined ? '' : (typeof r[f]==='string'? r[f] : r[f])); return o; });
+    out[k] = (d && d[k] || []).map(r=>{ const o={}; Object.keys(r).forEach(f=>o[f]= r[f]===null||r[f]===undefined ? '' : r[f]); return o; });
   });
   out.Backlog.forEach(s=>{ s.puntos = num(s.puntos)||0; s.estado = ESTADOS.includes(s.estado)?s.estado:'Por hacer'; });
   return out;
 }
-function persistDemo(){ if (DEMO) store.set('scrum_demo', DB); }
-
+function persistDemo(){ if (DEMO) store.set('bc_demo', DB); }
 async function api(body){
   if (DEMO) { persistDemo(); return; }
   const c = cfg();
@@ -339,12 +889,12 @@ function setEstado(s, estado){
 /* ---------- render ---------- */
 function render(){
   const cs = currentSprint();
-  $('#hdrSprint').innerHTML = cs
-    ? `<span class="dot"></span>${esc(cs.nombre)} · ${daysLeft(cs)}`
-    : `<span class="dot" style="background:#9ca3af"></span>Sin sprint activo`;
-  $('#banner').innerHTML = DEMO ? `<div class="banner"><span><b>Modo demostración.</b> Los datos son de ejemplo y los cambios se guardan solo en este navegador. Conecta tu Google Sheet para trabajar en equipo.</span><button onclick="openCfg()">Conectar hoja</button></div>` : '';
-  const views = {resumen:vResumen, tablero:vTablero, backlog:vBacklog, sprints:vSprints, daily:vDaily, resultados:vResultados};
-  $('#app').innerHTML = `<section class="view on">${views[VIEW]()}</section>`;
+  $('#hdrSprint').innerHTML = cs ? `<span class="dot"></span>${esc(cs.nombre)} · ${daysLeft(cs)}` : `<span class="dot" style="background:#8F8FAC"></span>Sin sprint activo`;
+  $('#tagN').textContent = ENC && !ENC.error && ENC.n != null ? ENC.n : '—';
+  $('#banner').innerHTML = DEMO ? `<div class="banner"><span><b>Modo demostración.</b> El tablero muestra el avance del proyecto y <b>datos de encuesta de ejemplo</b>; los cambios se guardan solo en este navegador. Conecta la hoja para ver las respuestas reales.</span><button onclick="openCfg()">Conectar hoja</button></div>` : '';
+  const views = {resumen:vResumen, tablero:vTablero, backlog:vBacklog, sprints:vSprints, daily:vDaily, diagnostico:vDiagnostico, resultados:vResultados};
+  Object.values(charts).forEach(c=>{ try{c.destroy()}catch(e){} });
+  $('#app').innerHTML = `<section class="view">${views[VIEW]()}</section>`;
   after[VIEW] && after[VIEW]();
 }
 function daysLeft(s){
@@ -362,16 +912,23 @@ function vResumen(){
   const allT = pts(DB.Backlog), allD = pts(done(DB.Backlog));
   const lim = ymd(new Date(Date.now()-7*86400000));
   const blk = DB.Daily.filter(d=>String(d.bloqueos).trim() && d.fecha>=lim);
-  const pct = (a,b)=> b? Math.round(a*100/b):0;
   const hasPO = DB.Equipo.some(m=>m.rol==='Product Owner');
+  const n = ENC && !ENC.error ? ENC.n : null;
   return `
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Sprint actual</div><div class="val">${cs?esc(cs.nombre):'—'}</div><div class="det">${cs?`${fmtD(cs.inicio)} – ${fmtD(cs.fin)} · ${daysLeft(cs)}`:'Crea un sprint'}</div></div>
+    <div class="kpi"><div class="lbl">Sprint actual</div><div class="val">${cs?esc(cs.nombre.split('·')[0]):'—'}</div><div class="det">${cs?`${fmtD(cs.inicio)} – ${fmtD(cs.fin)} · ${daysLeft(cs)}`:'Crea un sprint'}</div></div>
     <div class="kpi"><div class="lbl">Puntos del sprint</div><div class="val">${spD}<small> / ${spT}</small></div><div class="bar"><i style="width:${pct(spD,spT)}%"></i></div></div>
     <div class="kpi"><div class="lbl">Avance del proyecto</div><div class="val">${pct(allD,allT)}<small>%</small></div><div class="det">${allD} de ${allT} puntos terminados</div></div>
     <div class="kpi"><div class="lbl">Bloqueos (7 días)</div><div class="val" style="color:${blk.length?'var(--bad)':'var(--ok)'}">${blk.length}</div><div class="det">${blk.length?'Revisar en la Daily':'Sin bloqueos reportados'}</div></div>
   </div>
-  ${cs&&cs.meta?`<div class="card" style="margin-top:16px"><span class="chip">Objetivo del sprint</span><h3 style="margin-top:8px">${esc(cs.meta)}</h3></div>`:''}
+  <div class="hero">
+    <div class="goal"><span class="chip">Objetivo del sprint</span><h3>${cs?esc(cs.meta):'Sin sprint activo'}</h3>
+      <p>Objetivo general: diseñar una estrategia formativa en competencias digitales para estudiantes de grado octavo del CEDID Ciudad Bolívar, fundamentada en un diagnóstico de acceso, hábitos de uso y habilidades, y organizada mediante Scrum.</p></div>
+    <div class="card diag-cta"><div><span class="chip">Diagnóstico · OE1</span><h3 style="margin-top:10px">Encuesta de caracterización</h3>
+      <p class="sub">${n!=null?'Respuestas recibidas'+(DEMO?' (ejemplo)':''):'Conecta la hoja de respuestas'}</p>
+      <div class="big">${n!=null?n:'—'}</div></div>
+      <button class="btn" onclick="go('diagnostico')">Ver diagnóstico →</button></div>
+  </div>
   <div class="grid2">
     <div class="card"><h3>Burndown del sprint</h3><p class="sub">Puntos pendientes por día · línea punteada = ritmo ideal</p><div class="chartbox"><canvas id="chBurn"></canvas></div></div>
     <div class="card"><h3>Velocidad del equipo</h3><p class="sub">Puntos comprometidos vs. terminados por sprint</p><div class="chartbox"><canvas id="chVel"></canvas></div></div>
@@ -379,28 +936,31 @@ function vResumen(){
   <div class="grid2">
     <div class="card"><h3>Avance por épica</h3><p class="sub">Cada épica corresponde a un objetivo específico</p>
       ${DB.Epicas.map(e=>{ const l=DB.Backlog.filter(s=>s.epica===e.id), t=pts(l), d=pts(done(l));
-        return `<div class="ep"><b>${esc(e.nombre)} <span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.objetivo)}</span></b><span>${d}/${t} pts · ${pct(d,t)}%</span><div class="bar"><i style="width:${pct(d,t)}%;background:${e.color}"></i></div></div>`; }).join('')}
+        return `<div class="ep"><b>${esc(e.nombre)} <span class="chip" style="background:${e.color}1f;color:${e.color==='#0B1F44'?'#0B1F44':e.color}">${esc(e.objetivo)}</span></b><span>${d}/${t} pts · ${pct(d,t)}%</span><div class="bar"><i style="width:${pct(d,t)}%;background:${e.color}"></i></div></div>`; }).join('')}
     </div>
     <div class="card"><h3>Equipo Scrum</h3><p class="sub">Haz clic en una persona para cambiar su rol</p>
-      ${DB.Equipo.map(m=>`<div class="member" style="cursor:pointer" onclick="openMember('${esc(m.id)}')"><div class="av" style="background:${memberColor(m.id)}">${esc(initials(m.nombre))}</div><div>${esc(m.nombre)}</div><span class="r chip" style="${m.rol==='Developer'?'background:#eef0f3;color:#4b5563':''}">${esc(m.rol)}</span></div>`).join('')}
-      ${!hasPO?`<div class="alert">⚠ Falta definir quién es el <b>Product Owner</b>. Scrum lo exige: es quien prioriza el backlog.</div>`:''}
+      ${DB.Equipo.map(m=>`<div class="member" onclick="openMember('${esc(m.id)}')"><div class="av" style="background:${memberColor(m.id)}">${esc(initials(m.nombre))}</div><div>${esc(m.nombre)}</div><span class="r chip" style="${m.rol==='Developer'?'background:#EEF1F6;color:#4B5563':''}">${esc(m.rol)}</span></div>`).join('')}
+      ${!hasPO?`<div class="alert">⚠ Falta definir quién es el <b>Product Owner</b>: Scrum lo exige, es quien prioriza el backlog.</div>`:''}
       <button class="btn sec" style="margin-top:12px" onclick="openMember()">+ Integrante</button>
     </div>
   </div>`;
 }
+function go(v){ VIEW=v; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on', x.dataset.v===v)); render(); window.scrollTo({top:0,behavior:'smooth'}); }
 function chartDefaults(){
   if (!window.Chart) return false;
   Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-  Chart.defaults.color = '#6b7280';
+  Chart.defaults.color = '#5B6680';
   Chart.defaults.plugins.legend.labels.boxWidth = 10;
   Chart.defaults.plugins.legend.labels.usePointStyle = true;
   return true;
 }
 function mkChart(id, conf){
-  if (charts[id]) charts[id].destroy();
   const el = document.getElementById(id); if (!el || !chartDefaults()) return;
   charts[id] = new Chart(el, conf);
 }
+const radarScale = {min:0,max:100,ticks:{stepSize:20,backdropColor:'transparent',font:{size:10}},grid:{color:'#E3E8F2'},angleLines:{color:'#E3E8F2'},pointLabels:{font:{size:11.5,weight:'600'},color:'#13295A'}};
+const shortArea = a => ({'Búsqueda y gestión de información':['Búsqueda y gestión','de información'],'Comunicación y colaboración':['Comunicación','y colaboración'],'Creación de contenidos':['Creación de','contenidos'],'Seguridad, bienestar y uso responsable':['Seguridad, bienestar','y uso responsable'],'Identificación y resolución de problemas':['Identificación y','resolución de problemas']}[a] || a);
+
 const after = {
   resumen(){
     const cs = currentSprint();
@@ -410,14 +970,14 @@ const after = {
       const days = []; for (let d=new Date(a); d<=b; d.setDate(d.getDate()+1)) days.push(ymd(d));
       const n = Math.max(days.length-1,1);
       mkChart('chBurn', {type:'line', data:{labels:days.map(fmtD), datasets:[
-        {label:'Ideal', data:days.map((_,i)=>+(T - T*i/n).toFixed(1)), borderColor:'#c9c3b5', borderDash:[6,5], pointRadius:0, borderWidth:2},
-        {label:'Real', data:days.map(d=> d<=t ? T - pts(st.filter(s=>s.estado==='Hecho' && s.fechaHecho && s.fechaHecho<=d)) : null), borderColor:'#2f5bea', backgroundColor:'rgba(47,91,234,.08)', fill:true, tension:.25, pointRadius:3, borderWidth:2.5}
-      ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#efece4'}}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:8}}}, plugins:{legend:{position:'bottom'}}}});
+        {label:'Ideal', data:days.map((_,i)=>+(T - T*i/n).toFixed(1)), borderColor:'#B9C2D6', borderDash:[6,5], pointRadius:0, borderWidth:2},
+        {label:'Real', data:days.map(d=> d<=t ? T - pts(st.filter(s=>s.estado==='Hecho' && s.fechaHecho && s.fechaHecho<=d)) : null), borderColor:'#2563EB', backgroundColor:'rgba(37,99,235,.10)', fill:true, tension:.25, pointRadius:3, pointBackgroundColor:'#06B6D4', borderWidth:2.5}
+      ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#EEF2F8'}}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:8}}}, plugins:{legend:{position:'bottom'}}}});
     }
-    mkChart('chVel', {type:'bar', data:{labels:DB.Sprints.map(s=>s.nombre), datasets:[
-      {label:'Comprometidos', data:DB.Sprints.map(s=>pts(DB.Backlog.filter(x=>x.sprint===s.id))), backgroundColor:'#ddd8cc', borderRadius:6},
-      {label:'Terminados', data:DB.Sprints.map(s=>pts(done(DB.Backlog.filter(x=>x.sprint===s.id)))), backgroundColor:'#1f9d6b', borderRadius:6}
-    ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#efece4'}}, x:{grid:{display:false}}}, plugins:{legend:{position:'bottom'}}}});
+    mkChart('chVel', {type:'bar', data:{labels:DB.Sprints.map(s=>s.nombre.split('·')[0].trim()), datasets:[
+      {label:'Comprometidos', data:DB.Sprints.map(s=>pts(DB.Backlog.filter(x=>x.sprint===s.id))), backgroundColor:'#D6DDEB', borderRadius:6},
+      {label:'Terminados', data:DB.Sprints.map(s=>pts(done(DB.Backlog.filter(x=>x.sprint===s.id)))), backgroundColor:'#2563EB', borderRadius:6}
+    ]}, options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, grid:{color:'#EEF2F8'}}, x:{grid:{display:false}}}, plugins:{legend:{position:'bottom'}}}});
   },
   tablero(){
     document.querySelectorAll('.kc').forEach(c=>{
@@ -435,19 +995,31 @@ const after = {
       });
     });
   },
+  diagnostico(){
+    if (!ENC || ENC.error || !ENC.digcomp || !ENC.digcomp.length) return;
+    mkChart('chAuto', {type:'radar', data:{labels:ENC.digcomp.map(a=>shortArea(a.area)), datasets:[
+      {label:'Autopercepción del grupo', data:ENC.digcomp.map(a=>a.pct), borderColor:'#2563EB', backgroundColor:'rgba(6,182,212,.18)', pointBackgroundColor:'#06B6D4', borderWidth:2.5}
+    ]}, options:{maintainAspectRatio:false, scales:{r:radarScale}, plugins:{legend:{display:false}}}});
+  },
   resultados(){
     const D = DB.Diagnostico, has = k => D.some(a=>num(a[k])!==null);
     const ds = [];
-    if (has('lineaBase')) ds.push({label:'Línea base', data:D.map(a=>num(a.lineaBase)), borderColor:'#e2711d', backgroundColor:'rgba(226,113,29,.15)', pointBackgroundColor:'#e2711d', borderWidth:2});
-    if (has('final')) ds.push({label:'Resultado final', data:D.map(a=>num(a.final)), borderColor:'#1f9d6b', backgroundColor:'rgba(31,157,107,.15)', pointBackgroundColor:'#1f9d6b', borderWidth:2});
-    ds.push({label:'Meta', data:D.map(a=>num(a.meta)), borderColor:'#2f5bea', borderDash:[6,4], backgroundColor:'transparent', pointRadius:2, borderWidth:2});
-    mkChart('chRadar', {type:'radar', data:{labels:D.map(a=>a.area), datasets:ds}, options:{maintainAspectRatio:false, scales:{r:{min:0, max:100, ticks:{stepSize:20, backdropColor:'transparent'}, grid:{color:'#e9e5db'}, angleLines:{color:'#e9e5db'}, pointLabels:{font:{size:12, weight:'600'}, color:'#2a3345'}}}, plugins:{legend:{position:'bottom'}}}});
+    const auto = autoPorArea();
+    if (auto) ds.push({label:'Autopercepción (encuesta)', data:auto, borderColor:'#06B6D4', backgroundColor:'rgba(6,182,212,.12)', pointBackgroundColor:'#06B6D4', borderWidth:2});
+    if (has('lineaBase')) ds.push({label:'Línea base (prueba práctica)', data:D.map(a=>num(a.lineaBase)), borderColor:'#2563EB', backgroundColor:'rgba(37,99,235,.15)', pointBackgroundColor:'#2563EB', borderWidth:2.5});
+    if (has('final')) ds.push({label:'Resultado final', data:D.map(a=>num(a.final)), borderColor:'#10B981', backgroundColor:'rgba(16,185,129,.12)', borderWidth:2});
+    ds.push({label:'Meta', data:D.map(a=>num(a.meta)), borderColor:'#0B1F44', borderDash:[6,4], backgroundColor:'transparent', pointRadius:2, borderWidth:2});
+    mkChart('chRadar', {type:'radar', data:{labels:D.map(a=>shortArea(a.area)), datasets:ds}, options:{maintainAspectRatio:false, scales:{r:radarScale}, plugins:{legend:{position:'bottom'}}}});
   }
 };
+function autoPorArea(){
+  if (!ENC || ENC.error || !ENC.digcomp || !ENC.digcomp.length) return null;
+  return DB.Diagnostico.map((a,i)=>{ const m = ENC.digcomp.find(x=>x.area===a.area) || ENC.digcomp[i]; return m ? m.pct : null; });
+}
 
 /* ===== Tablero (Kanban) ===== */
 function vTablero(){
-  let list = DB.Backlog.filter(s=> (!ui.sprint || s.sprint===ui.sprint) && (!ui.epica || s.epica===ui.epica) && (!ui.resp || s.responsable===ui.resp));
+  const list = DB.Backlog.filter(s=> (!ui.sprint || s.sprint===ui.sprint) && (!ui.epica || s.epica===ui.epica) && (!ui.resp || s.responsable===ui.resp));
   const prioN = p => PRIOS.indexOf(p);
   return `
   <div class="toolbar">
@@ -469,7 +1041,7 @@ function vTablero(){
 function card(s){
   const e = epic(s.epica), m = member(s.responsable);
   return `<div class="kc" draggable="true" data-id="${esc(s.id)}" style="border-left-color:${e.color}">
-    <span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.nombre)}</span>
+    <span class="chip" style="background:${e.color}1f;color:${e.color}">${esc(e.objetivo)} · ${esc(e.nombre)}</span>
     <div class="t">${esc(s.titulo)}</div>
     <div class="meta">
       ${m?`<div class="av" style="background:${memberColor(m.id)}" title="${esc(m.nombre)}">${esc(initials(m.nombre))}</div>`:'<span>Sin asignar</span>'}
@@ -500,7 +1072,7 @@ function vBacklog(){
     <tbody>${list.map(s=>{ const e=epic(s.epica), sp=sprintOf(s.sprint), m=member(s.responsable);
       return `<tr class="click" onclick="openStory('${esc(s.id)}')">
         <td><b>${esc(s.titulo)}</b>${s.historia?`<div class="sub" style="margin:3px 0 0">${esc(s.historia)}</div>`:''}</td>
-        <td><span class="chip" style="background:${e.color}1a;color:${e.color}">${esc(e.nombre)}</span></td>
+        <td><span class="chip" style="background:${e.color}1f;color:${e.color}">${esc(e.objetivo)}</span></td>
         <td>${sp?esc(sp.nombre):'<span class="sub">Backlog</span>'}</td>
         <td class="prio-${esc(s.prioridad)}">● ${esc(s.prioridad)}</td>
         <td><b>${s.puntos}</b></td>
@@ -508,19 +1080,18 @@ function vBacklog(){
         <td><span class="est est-${ESTADOS.indexOf(s.estado)}">${esc(s.estado)}</span></td></tr>`; }).join('')}
     </tbody>
   </table></div>
-  <div class="card" style="margin-top:16px"><h3>Épicas</h3><p class="sub">Clic para editar</p>
-    ${DB.Epicas.map(e=>`<span class="chip" style="cursor:pointer;margin:0 6px 6px 0;padding:5px 12px;background:${e.color}1a;color:${e.color}" onclick="openEpic('${esc(e.id)}')">${esc(e.objetivo)} · ${esc(e.nombre)}</span>`).join('')}
+  <div class="card" style="margin-top:16px"><h3>Épicas</h3><p class="sub">Cada objetivo específico es una épica · clic para editar</p>
+    ${DB.Epicas.map(e=>`<span class="chip" style="cursor:pointer;margin:0 6px 6px 0;padding:5px 12px;background:${e.color}1f;color:${e.color}" onclick="openEpic('${esc(e.id)}')">${esc(e.objetivo)} · ${esc(e.nombre)}</span>`).join('')}
   </div>`;
 }
 
 /* ===== Sprints y Retro ===== */
 function vSprints(){
-  const cs = currentSprint();
-  const rs = ui.retroSprint;
+  const cs = currentSprint(), rs = ui.retroSprint;
   return `
-  <div class="toolbar"><h2 style="font-size:22px">Sprints</h2><span class="sp"></span><button class="btn" onclick="openSprint()">+ Sprint</button></div>
+  <div class="toolbar"><h2 style="font-size:20px;font-weight:800">Sprints</h2><span class="sp"></span><button class="btn" onclick="openSprint()">+ Sprint</button></div>
   <div class="sgrid">
-    ${DB.Sprints.map(s=>{ const l=DB.Backlog.filter(x=>x.sprint===s.id), t=pts(l), d=pts(done(l)), p=t?Math.round(d*100/t):0;
+    ${DB.Sprints.map(s=>{ const l=DB.Backlog.filter(x=>x.sprint===s.id), t=pts(l), d=pts(done(l)), p=pct(d,t);
       return `<div class="card sc ${cs&&cs.id===s.id?'active':''}">
         <span class="est st st-${esc(s.estado)}">${esc(s.estado)}</span>
         <h3>${esc(s.nombre)}</h3>
@@ -533,9 +1104,7 @@ function vSprints(){
       </div>`; }).join('')}
   </div>
   <div class="card" style="margin-top:18px">
-    <div class="toolbar" style="margin:0"><h3>Retrospectiva</h3>
-      <select onchange="ui.retroSprint=this.value;render()">${opts(DB.Sprints, rs)}</select>
-    </div>
+    <div class="toolbar" style="margin:0"><h3>Retrospectiva</h3><select onchange="ui.retroSprint=this.value;render()">${opts(DB.Sprints, rs)}</select></div>
     <div class="retro">
       ${RETRO.map(r=>{ const notes = DB.Retro.filter(n=>n.sprint===rs && n.tipo===r.k);
         return `<div class="rcol ${r.k}"><h4>${r.t}</h4>
@@ -557,7 +1126,7 @@ function vDaily(){
       <form class="stack" onsubmit="event.preventDefault();const f=new FormData(this);save('Daily',{id:'',fecha:f.get('fecha'),persona:f.get('persona'),hice:f.get('hice'),hare:f.get('hare'),bloqueos:f.get('bloqueos')});toast('Daily registrada')">
         <div class="row2">
           <label>Fecha<input type="date" name="fecha" value="${today()}" required></label>
-          <label>Integrante<select name="persona" required>${opts(DB.Equipo, store.get('scrum_me')||'')}</select></label>
+          <label>Integrante<select name="persona" required>${opts(DB.Equipo, store.get('bc_me')||'')}</select></label>
         </div>
         <label>¿Qué hice desde la última daily?<textarea name="hice" rows="3" required></textarea></label>
         <label>¿Qué haré hasta la próxima?<textarea name="hare" rows="3" required></textarea></label>
@@ -577,29 +1146,137 @@ function vDaily(){
   </div>`;
 }
 
-/* ===== DigComp e indicadores ===== */
+/* ===== Diagnóstico (encuesta) ===== */
+// Orden natural de las opciones de las preguntas ordinales
+const ORDEN = {
+  1:['Sí, uno propio (solo mío)','Uso uno compartido con mi familia','No tengo acceso a celular'],
+  2:['Sí, uno solo para mí','Sí, pero lo compartimos en la familia','No hay'],
+  3:['No lo comparto','Con 1 persona','Con 2 o 3 personas','Con 4 personas o más','No hay computador ni tablet en mi casa'],
+  4:['Sí, siempre que lo necesito','A veces, porque lo usan otras personas','Solo en el colegio','Tengo que ir a otro lugar (café internet, familiar, biblioteca)','Casi nunca tengo acceso'],
+  5:['Wifi (internet fijo)','Wifi y datos','Solo datos del celular (plan o recargas)','No tengo internet en casa'],
+  6:['1','2','3','4','5'], 8:['Nunca','1 o 2 veces','3 a 5 veces','Más de 5 veces'],
+  9:['Menos de 1 hora','Entre 1 y 3 horas','Entre 3 y 5 horas','Más de 5 horas'],
+  12:['Nunca','Una vez al mes o menos','Una vez a la semana','Varias veces a la semana'],
+  14:['1','2','3','4','5']
+};
+const FREQ = ['Nunca','1 o 2 días a la semana','3 a 5 días a la semana','Todos los días'];
+const FREQ_COL = ['#E3E8F2','#9CC3FA','#3B82F6','#0B1F44'];
+const qn = n => ENC && ENC.preguntas ? ENC.preguntas.find(p=>p.num===n) : null;
+const gridN = n => ENC && ENC.cuadriculas ? ENC.cuadriculas.find(g=>g.num===n) : null;
+const cleanTitle = t => String(t).replace(/^\s*\d{1,2}[.)-]\s*/,'');
+function share(q, keys){ if(!q||!q.conteo||!q.respondieron) return null; const s = keys.reduce((a,k)=>a+(q.conteo[k]||0),0); return Math.round(s*100/q.respondieron); }
+
+function distHTML(q, opt={}){
+  if (!q) return '<p class="sub">Sin datos para esta pregunta.</p>';
+  if (q.tipo==='abierta') return `<p class="sub">${q.respondieron} respuestas abiertas. Por privacidad no se publican en el tablero.</p>`;
+  let entries = Object.entries(q.conteo||{});
+  const ord = ORDEN[q.num];
+  if (ord) entries.sort((a,b)=>{ const ia=ord.indexOf(a[0]), ib=ord.indexOf(b[0]); return (ia<0?99:ia)-(ib<0?99:ib); });
+  else entries.sort((a,b)=>b[1]-a[1]);
+  if (q.tipo==='multi') entries = entries.filter(([k,v])=>v>0 || k!=='Otro');
+  const max = Math.max(...entries.map(e=>e[1]), 1);
+  const hiKeys = opt.hi || [];
+  return `<ul class="dist">${entries.map(([k,v])=>{ const p = q.respondieron? Math.round(v*100/q.respondieron):0;
+    return `<li class="${hiKeys.includes(k)?'hi':''}"><span class="lab">${esc(q.tipo==='escala'?(k+' '+(opt.scaleLbl?opt.scaleLbl(k):'')):k)}</span><span class="track"><i style="width:${Math.round(v*100/max)}%"></i></span><span class="pc">${p}%</span></li>`; }).join('')}</ul>`;
+}
+function qCard(n, opt={}){
+  const q = qn(n); if (!q && !opt.force) return '';
+  const used = window._usedQ; if (used) used.add(n);
+  return `<div class="card qcard"><h4>${esc(opt.titulo || (q?cleanTitle(q.titulo):''))}</h4>
+    <p class="sub">${q?q.respondieron+' respuestas'+(q.tipo==='multi'?' · selección múltiple':'')+(q.promedio!=null?' · promedio '+String(q.promedio).replace('.',',')+' / 5':''):''}${opt.nota?' · '+opt.nota:''}</p>
+    ${distHTML(q, opt)}</div>`;
+}
+function freqHTML(g){
+  if (!g) return '';
+  if (window._usedG) window._usedG.add(g.titulo);
+  const rows = g.filas.map(f=>{ const tot = Object.values(f.conteo).reduce((a,b)=>a+b,0)||1;
+    const daily = Math.round((f.conteo['Todos los días']||0)*100/tot);
+    return {f, tot, daily}; }).sort((a,b)=>b.daily-a.daily);
+  return `<div class="card"><h4 style="font-size:14px">${esc(cleanTitle(g.titulo))}</h4><p class="sub">Ordenado por el porcentaje que lo hace todos los días</p>
+    ${rows.map(({f,tot})=>`<div class="freq-row"><span>${esc(f.fila)}</span><div class="stack">${FREQ.map((k,i)=>{ const p=(f.conteo[k]||0)*100/tot; return p?`<i style="width:${p}%;background:${FREQ_COL[i]}" title="${esc(k)}: ${Math.round(p)}%"></i>`:''; }).join('')}</div></div>`).join('')}
+    <div class="legend">${FREQ.map((k,i)=>`<span><i style="background:${FREQ_COL[i]}"></i>${k}</span>`).join('')}</div></div>`;
+}
+function sectionHead(n, titulo, desc){ return `<div class="section-title"><span class="n">${n}</span><h2>${titulo}</h2></div><p class="section-desc">${desc}</p>`; }
+
+function vDiagnostico(){
+  const lock = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+  if (!ENC) return `<div class="card"><h3>Diagnóstico de la encuesta</h3><p class="sub">El backend no devolvió datos de la encuesta. Revisa que <b>ENCUESTA_ID</b> esté configurado en Code.gs y vuelve a implementar.</p></div>`;
+  if (ENC.error) return `<div class="card"><h3>No se pudo leer la hoja de respuestas</h3><p class="sub">${esc(ENC.error)}</p>
+    <p>Verifica que la cuenta dueña del Apps Script tenga acceso a la hoja de respuestas, que <b>ENCUESTA_ID</b> sea correcto y que hayas aceptado los permisos ejecutando <b>probarEncuesta()</b>.</p></div>`;
+  window._usedQ = new Set(); window._usedG = new Set();
+  const n = ENC.n;
+  const sinPc = share(qn(2), ['No hay']);
+  const sinFijo = share(qn(5), ['Solo datos del celular (plan o recargas)','Solo datos del celular','No tengo internet en casa']);
+  const q8 = qn(8); const tareas = q8 ? 100 - (share(q8, ['Nunca'])||0) : null;
+  const q6 = qn(6);
+  const D = ENC.digcomp || [];
+  const sorted = D.slice().sort((a,b)=>a.pct-b.pct);
+  const html = `
+  <div class="privacy">${lock}<div><b>${n} respuestas${DEMO?' de ejemplo':''}</b>${ENC.actualizado?' · actualizado '+esc(ENC.actualizado):''}. El tablero solo recibe <b>conteos y promedios del grupo</b>: ninguna respuesta individual sale de la hoja (Ley 1581 de 2012). <a href="#" onclick="reloadEncuesta();return false">Actualizar ahora</a></div></div>
+  <div class="kpis" style="margin-top:16px">
+    <div class="kpi"><div class="lbl">Respuestas</div><div class="val">${n}</div><div class="det">Encuesta de caracterización · OE1</div></div>
+    <div class="kpi"><div class="lbl">Sin computador ni tablet en casa</div><div class="val">${sinPc!=null?sinPc+'<small>%</small>':'—'}</div><div class="det">Acceso material a dispositivos</div></div>
+    <div class="kpi"><div class="lbl">Sin internet fijo en casa</div><div class="val">${sinFijo!=null?sinFijo+'<small>%</small>':'—'}</div><div class="det">Solo datos móviles o sin conexión${q6&&q6.promedio!=null?' · calidad '+String(q6.promedio).replace('.',',')+'/5':''}</div></div>
+    <div class="kpi"><div class="lbl">Dejaron de hacer tareas</div><div class="val" style="color:${tareas>=30?'var(--bad)':'var(--navy)'}">${tareas!=null?tareas+'<small>%</small>':'—'}</div><div class="det">Por falta de internet o de un aparato (último mes)</div></div>
+  </div>
+
+  <p class="section-desc" style="margin:22px 0 0 0">Los resultados se organizan según las cuatro fases de acceso del modelo de Van Dijk (2020): motivación, acceso material, habilidades y uso.</p>
+  ${sectionHead(1,'Acceso motivacional y acompañamiento','Interés por aprender y apoyo disponible. Orienta el diseño de los talleres (OE3) y las posibilidades de acompañamiento (OE4).')}
+  <div class="grid3">${qCard(20)}${qCard(13)}${qCard(14,{scaleLbl:k=>({'1':'· nunca','5':'· muy seguido'}[k]||'')})}</div>
+  ${sectionHead(2,'Acceso material','Disponer de dispositivos y de una conexión que permita usarlos realmente para estudiar.')}
+  <div class="grid3">${qCard(2,{hi:['No hay']})}${qCard(3)}${qCard(4,{hi:['Casi nunca tengo acceso','Tengo que ir a otro lugar (café internet, familiar, biblioteca)']})}</div>
+  <div class="grid3">${qCard(1)}${qCard(5,{hi:['No tengo internet en casa','Solo datos del celular (plan o recargas)']})}${qCard(8,{hi:['3 a 5 veces','Más de 5 veces']})}</div>
+  <div class="grid2">${qCard(6,{scaleLbl:k=>({'1':'· muy mala','5':'· muy buena'}[k]||'')})}${qCard(7)}</div>
+
+  ${sectionHead(3,'Habilidades digitales · autopercepción DigComp 3.0','Cómo se perciben los estudiantes en las cinco áreas de DigComp 3.0. Es autopercepción; la prueba práctica (OE2) dirá lo que efectivamente saben hacer.')}
+  ${D.length ? `<div class="grid2">
+    <div class="card"><h3>Perfil del grupo por área</h3><p class="sub">0 % = «No sé hacerlo» · 100 % = «Puedo enseñarle a otros»</p><div class="chartbox" style="height:330px"><canvas id="chAuto"></canvas></div></div>
+    <div class="card areas"><h3>Áreas ordenadas de menor a mayor</h3><p class="sub">Las primeras son candidatas a priorizar en la estrategia (OE2)</p>
+      ${sorted.map(a=>{ if (window._usedG) ENC.cuadriculas.filter(g=>g.num===a.num).forEach(g=>window._usedG.add(g.titulo));
+        return `<div class="arow"><div><b>${esc(a.area)}</b><div class="bar"><i style="width:${a.pct}%"></i></div>
+        <div class="sub" style="margin:6px 0 0">${a.filas.slice().sort((x,y)=>x.pct-y.pct).map(f=>`${esc(f.fila)}: <b>${Math.round(f.pct)}%</b>`).join(' · ')}</div></div><div class="pct">${Math.round(a.pct)}%</div></div>`; }).join('')}
+      ${sorted.length>=2?`<div class="prior">Prioridad sugerida según autopercepción: <b>${esc(sorted[0].area)}</b> y <b>${esc(sorted[1].area)}</b>. Contrastar con la prueba práctica antes de decidir.</div>`:''}
+    </div></div>` : `<div class="card" style="margin-top:16px"><p class="sub">No se encontraron las cuadrículas de autopercepción (preguntas 15 a 19).</p></div>`}
+
+  ${sectionHead(4,'Uso','Cuánto y para qué usan la tecnología. El uso educativo frente al recreativo muestra cómo se aprovecha el acceso.')}
+  <div class="grid2">${freqHTML(gridN(10))}${qCard(9)}</div>
+  <div class="grid2">${qCard(11)}${qCard(12,{hi:['Nunca']})}</div>
+
+  `;
+  // Preguntas no ubicadas (si la encuesta cambia de estructura)
+  const rest = (ENC.preguntas||[]).filter(p=>!window._usedQ.has(p.num));
+  const restG = (ENC.cuadriculas||[]).filter(g=>!window._usedG.has(g.titulo));
+  const extra = rest.length || restG.length ? `${sectionHead('+','Otras preguntas','Preguntas de la hoja que no corresponden a la estructura de la encuesta de 20 preguntas.')}
+    <div class="grid3">${rest.map(p=>`<div class="card qcard"><h4>${esc(cleanTitle(p.titulo))}</h4><p class="sub">${p.respondieron} respuestas</p>${distHTML(p)}</div>`).join('')}</div>
+    ${restG.map(g=>`<div class="card" style="margin-top:16px"><h4>${esc(cleanTitle(g.titulo))}</h4>${g.filas.map(f=>`<div style="margin-top:10px"><b style="font-size:13px">${esc(f.fila)}</b>${distHTML({tipo:'unica',respondieron:f.respondieron,conteo:f.conteo})}</div>`).join('')}</div>`).join('')}` : '';
+  window._usedQ = null; window._usedG = null;
+  return html + extra;
+}
+
+/* ===== Línea base e indicadores ===== */
 function semaforo(i){
   const a = num(i.actual), m = num(i.meta);
-  if (a===null || !m) return {c:'#c9c3b5', p:0, t:'Sin medir'};
+  if (a===null || !m) return {c:'#C9D1E0', p:0, t:'Sin medir'};
   const r = a/m;
   return r>=1 ? {c:'var(--ok)',p:100,t:'Cumplido'} : r>=.6 ? {c:'var(--warn)',p:r*100,t:'En riesgo'} : {c:'var(--bad)',p:r*100,t:'Crítico'};
 }
 function vResultados(){
+  const auto = autoPorArea();
   return `
   <div class="grid2" style="margin-top:0">
-    <div class="card"><h3>Competencias digitales · DigComp 2.2</h3><p class="sub">Porcentaje de logro promedio del grupo por área (0–100)</p>
-      <div class="chartbox" style="height:340px"><canvas id="chRadar"></canvas></div>
+    <div class="card"><h3>DigComp 3.0 · lo que declaran vs. lo que demuestran</h3><p class="sub">Autopercepción (encuesta) frente a la línea base de la prueba práctica y la meta (0–100)</p>
+      <div class="chartbox" style="height:360px"><canvas id="chRadar"></canvas></div>
     </div>
-    <div class="card"><h3>Resultados por área</h3><p class="sub">Escribe los valores. Usa solo promedios del grupo, nunca datos de un estudiante identificable.</p>
-      <div class="tblwrap"><table class="dtable"><thead><tr><th>Área</th><th>Línea base</th><th>Meta</th><th>Final</th></tr></thead><tbody>
-      ${DB.Diagnostico.map(a=>`<tr><td><b>${esc(a.area)}</b></td>
+    <div class="card"><h3>Resultados por área</h3><p class="sub">La autopercepción se calcula sola desde la encuesta. Escribe la línea base de la prueba práctica, la meta y el resultado final. Solo promedios del grupo.</p>
+      <div class="tblwrap"><table class="dtable"><thead><tr><th>Área</th><th>Autopercepción</th><th>Línea base</th><th>Meta</th><th>Final</th></tr></thead><tbody>
+      ${DB.Diagnostico.map((a,i)=>`<tr><td><b>${esc(a.area)}</b></td><td><span class="chip" style="background:#E8FAFD;color:#0E7490">${auto&&auto[i]!=null?Math.round(auto[i])+'%':'—'}</span></td>
         ${['lineaBase','meta','final'].map(k=>`<td><input type="number" min="0" max="100" value="${esc(a[k])}" onchange="updDiag('${esc(a.id)}','${k}',this.value)"></td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
     </div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="toolbar" style="margin-bottom:4px"><h3>Indicadores de seguimiento</h3><span class="sp"></span><button class="btn sec" onclick="openInd()">+ Indicador</button></div>
-    <div class="legend"><span><i style="background:var(--ok)"></i>Cumplido (≥100% de la meta)</span><span><i style="background:var(--warn)"></i>En riesgo (60–99%)</span><span><i style="background:var(--bad)"></i>Crítico (&lt;60%)</span><span><i style="background:#c9c3b5"></i>Sin medir</span></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Cumplido (≥100% de la meta)</span><span><i style="background:var(--warn)"></i>En riesgo (60–99%)</span><span><i style="background:var(--bad)"></i>Crítico (&lt;60%)</span><span><i style="background:#C9D1E0"></i>Sin medir</span></div>
     ${DB.Indicadores.map(i=>{ const s=semaforo(i);
       return `<div class="ind"><div class="sem" style="background:${s.c}" title="${s.t}"></div>
         <div><span class="chip">${esc(i.objetivo)}</span> <span class="nm" style="cursor:pointer" onclick="openInd('${esc(i.id)}')">${esc(i.nombre)}</span><div class="bar"><i style="width:${Math.min(s.p,100)}%;background:${s.c}"></i></div></div>
@@ -628,7 +1305,7 @@ function openStory(id){
     <label>Historia de usuario<textarea name="historia" rows="3" placeholder="Como [rol], quiero [necesidad], para [beneficio]">${esc(s.historia)}</textarea></label>
     <label>Criterios de aceptación<textarea name="criterios" rows="2" placeholder="¿Cómo sabremos que está terminada?">${esc(s.criterios)}</textarea></label>
     <div class="row3">
-      <label>Épica<select name="epica">${opts(DB.Epicas, s.epica)}</select></label>
+      <label>Épica<select name="epica">${opts(DB.Epicas, s.epica, e=>e.objetivo+' · '+e.nombre)}</select></label>
       <label>Puntos<select name="puntos">${opts(PUNTOS, s.puntos)}</select></label>
       <label>Prioridad<select name="prioridad">${opts(PRIOS, s.prioridad)}</select></label>
     </div>
@@ -700,86 +1377,74 @@ function openCfg(){
     <p class="sub" style="margin-top:0">Pega la URL de la aplicación web de Apps Script (termina en <code>/exec</code>). Déjala vacía para usar el modo demostración.</p>
     <label>URL de la aplicación web<input type="url" name="apiUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c.apiUrl)}"></label>
     <label>Clave de edición (opcional)<input type="password" name="clave" value="${esc(c.clave)}" placeholder="Solo si configuraste CLAVE en Apps Script"></label>
-    <label>¿Quién eres? (para la Daily)<select name="me"><option value="">—</option>${opts(DB.Equipo, store.get('scrum_me')||'')}</select></label>
-    ${DEMO?`<p class="sub">¿Quieres reiniciar los datos de ejemplo? <a href="#" onclick="store.del('scrum_demo');location.reload();return false">Restablecer demostración</a></p>`:''}`,
-    async f => { store.set('scrum_cfg', {apiUrl:f.apiUrl.trim(), clave:f.clave}); store.set('scrum_me', f.me); $('#app').innerHTML='<div class="loading">Conectando…</div>'; await load(); render(); toast(DEMO?'Modo demostración':'Conectado a la hoja ✓'); });
+    <label>¿Quién eres? (para la Daily)<select name="me"><option value="">—</option>${opts(DB.Equipo, store.get('bc_me')||'')}</select></label>
+    ${DEMO?`<p class="sub">¿Reiniciar los datos de ejemplo? <a href="#" onclick="store.del('bc_demo');location.reload();return false">Restablecer demostración</a></p>`:''}`,
+    async f => { store.set('bc_cfg', {apiUrl:f.apiUrl.trim(), clave:f.clave}); store.set('bc_me', f.me); $('#app').innerHTML='<div class="loading">Conectando…</div>'; await load(); render(); toast(DEMO?'Modo demostración':'Conectado a la hoja ✓'); });
 }
 
 /* ---------- datos de demostración ---------- */
 function demoData(){
-  const B = (id,epica,titulo,puntos,prioridad,estado,sprint,extra={}) => Object.assign({id,epica,titulo,historia:'',criterios:'',puntos,prioridad,estado,sprint,responsable:'',fechaHecho:''},extra);
+  const d = JSON.parse(JSON.stringify(SEED));
+  const set = (id, o) => Object.assign(d.Backlog.find(s=>s.id===id), o);
+  ['H05','H07','H10'].forEach((id,i)=>set(id,{responsable:['P3','P1','P5'][i]}));
+  set('H15',{responsable:'P2'}); set('H16',{responsable:'P3'}); set('H09',{responsable:'P4'});
+  d.Daily = [
+    {id:'D1',fecha:'2026-11-28',persona:'P3',hice:'Unifiqué las referencias en APA 7 y ajusté el marco teórico con Van Dijk.',hare:'Subir el ACA 2 a la plataforma y conectar la encuesta a BrechaCero.',bloqueos:''},
+    {id:'D2',fecha:'2026-11-27',persona:'P2',hice:'Acompañé la aplicación de la encuesta en el primer grupo.',hare:'Coordinar con el docente la aplicación en los demás cursos.',bloqueos:'Falta confirmar el horario de sala de sistemas para el segundo grupo.'}
+  ];
+  d.Retro = [
+    {id:'R1',sprint:'S1',tipo:'bien',texto:'La retroalimentación de la docente quedó incorporada a tiempo'},
+    {id:'R2',sprint:'S1',tipo:'mejorar',texto:'Verificar las referencias antes de redactar'},
+    {id:'R3',sprint:'S1',tipo:'accion',texto:'Revisar cada DOI al agregar una fuente nueva'}
+  ];
+  return d;
+}
+function demoEncuesta(){
+  const n = 24;
+  const uni = (num, titulo, conteo) => ({num, titulo, tipo:'unica', respondieron:Object.values(conteo).reduce((a,b)=>a+b,0), conteo});
+  const multi = (num, titulo, conteo, r) => ({num, titulo, tipo:'multi', respondieron:r, conteo});
+  const esc_ = (num, titulo, conteo) => { const r=Object.values(conteo).reduce((a,b)=>a+b,0); const s=Object.entries(conteo).reduce((a,[k,v])=>a+Number(k)*v,0); return {num,titulo,tipo:'escala',respondieron:r,conteo,promedio:Math.round(s/r*100)/100}; };
+  const area = (num, area, filas) => ({num, area, pct: Math.round(filas.reduce((a,f)=>a+f[1],0)/filas.length*10)/10, filas: filas.map(([fila,pct])=>({fila,pct}))});
+  const digcomp = [
+    area(15,'Búsqueda y gestión de información',[['Buscar en internet la información que necesito para una tarea',71],['Saber si una página o una noticia es confiable o falsa',38],['Guardar y organizar mis archivos en carpetas o en la nube (Drive)',44]]),
+    area(16,'Comunicación y colaboración',[['Enviar un correo con un archivo adjunto',49],['Trabajar con compañeros en un mismo documento en línea',42],['Comportarme con respeto en chats y redes sociales',78]]),
+    area(17,'Creación de contenidos',[['Hacer un documento con títulos, imágenes y buena presentación',54],['Hacer una presentación para exponer un tema',58],['Editar una foto o un video',67]]),
+    area(18,'Seguridad, bienestar y uso responsable',[['Crear una contraseña segura',56],['Configurar la privacidad de mis redes sociales',47],['Reconocer un mensaje o enlace falso que intenta engañarme',35]]),
+    area(19,'Identificación y resolución de problemas',[['Solucionar un problema sencillo del celular o del computador (sin internet, sin espacio, una app que no abre)',51],['Aprender a usar una aplicación nueva por mi cuenta',63],['Escoger la herramienta adecuada para hacer una tarea',40]])
+  ];
+  const fq = (a,b,c,d) => ({'Nunca':a,'1 o 2 días a la semana':b,'3 a 5 días a la semana':c,'Todos los días':d});
   return {
-    Epicas:[
-      {id:'E0',nombre:'Documento académico',objetivo:'Entrega Proyecto I',color:'#5b6478'},
-      {id:'E1',nombre:'Caracterización',objetivo:'OE1',color:'#2f5bea'},
-      {id:'E2',nombre:'Evaluación DigComp 2.2',objetivo:'OE2',color:'#0f9d8a'},
-      {id:'E3',nombre:'Estrategia formativa',objetivo:'OE3',color:'#e2711d'},
-      {id:'E4',nombre:'Indicadores y seguimiento',objetivo:'OE4',color:'#9b4dca'}],
-    Sprints:[
-      {id:'S0',nombre:'Sprint 0',inicio:'2026-10-19',fin:'2026-11-01',meta:'Formular el problema, los objetivos y el alcance del proyecto',estado:'Cerrado'},
-      {id:'S1',nombre:'Sprint 1',inicio:'2026-11-02',fin:'2026-11-15',meta:'Tablero funcionando, marco teórico e instrumentos de caracterización listos',estado:'Activo'},
-      {id:'S2',nombre:'Sprint 2',inicio:'2026-11-16',fin:'2026-11-29',meta:'Metodología completa, instrumento DigComp y línea base',estado:'Planeado'},
-      {id:'S3',nombre:'Sprint 3',inicio:'2026-11-30',fin:'2026-12-13',meta:'Estrategia formativa, indicadores, cierre del documento y video',estado:'Planeado'}],
-    Equipo:[
-      {id:'P1',nombre:'Cindy Vanessa Arias Vega',rol:'Developer'},
-      {id:'P2',nombre:'Johan Leonardo Capera Villalba',rol:'Developer'},
-      {id:'P3',nombre:'Julieth Andrea Rivera Bolaños',rol:'Scrum Master'},
-      {id:'P4',nombre:'Luis Miguel Marín Rúa',rol:'Developer'},
-      {id:'P5',nombre:'Paula Carolina González González',rol:'Developer'}],
-    Backlog:[
-      B('H01','E0','Planteamiento del problema y pregunta de investigación',3,'Alta','Hecho','S0',{fechaHecho:'2026-10-27'}),
-      B('H02','E0','Objetivo general y objetivos específicos',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-28'}),
-      B('H03','E0','Justificación',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-29'}),
-      B('H04','E0','Alcance y limitaciones',2,'Alta','Hecho','S0',{fechaHecho:'2026-10-31'}),
-      B('H05','E0','Ajustar pregunta y objetivos: de Jira a tablero Scrum propio',1,'Alta','Hecho','S1',{fechaHecho:'2026-11-03',responsable:'P3',historia:'Como equipo, queremos que el documento refleje la herramienta real, para que objetivos y metodología sean coherentes.',criterios:'Pregunta, objetivo general y OE1–OE4 sin mención a Jira.'}),
-      B('H06','E0','Marco referencial: antecedentes y marco teórico',8,'Alta','En progreso','S1',{responsable:'P5',historia:'Como lectora del proyecto, la directora quiere ver el sustento teórico (brecha digital, DigComp 2.2, Scrum), para validar la propuesta.',criterios:'Mínimo 5 antecedentes; cita Van Dijk, DigComp 2.2 y Guía Scrum 2020 en APA 7.'}),
-      B('H07','E0','Apartado "Marco de trabajo Scrum" en la metodología',3,'Alta','Por hacer','S1',{criterios:'Roles, eventos, artefactos y Definición de Hecho descritos.'}),
-      B('H08','E1','Montar el tablero Scrum (Sheets + Apps Script + GitHub Pages)',5,'Alta','En revisión','S1',{responsable:'P3',criterios:'Tablero publicado y conectado; todo el equipo puede mover tarjetas.'}),
-      B('H09','E1','Diseñar encuesta de acceso y hábitos de uso tecnológico',5,'Alta','En progreso','S1',{responsable:'P1',historia:'Como docente de tecnología, quiero conocer el acceso a dispositivos y conectividad de mis estudiantes, para ajustar la estrategia a sus condiciones reales.',criterios:'Encuesta validada por el equipo; sin datos que identifiquen a los estudiantes.'}),
-      B('H10','E1','Formatos de consentimiento y asentimiento informado',2,'Alta','Por hacer','S1',{criterios:'Cumple Ley 1581 de 2012 y Resolución 8430 de 1993.'}),
-      B('H11','E1','Gestionar autorización institucional del CEDID',2,'Alta','Por hacer','S1'),
-      B('H12','E0','Marco conceptual, contextual y legal',5,'Media','Por hacer','S2'),
-      B('H13','E0','Metodología: ruta, diseño, población y muestra',5,'Alta','Por hacer','S2'),
-      B('H14','E1','Aplicar la encuesta y construir la línea base',5,'Alta','Por hacer','S2'),
-      B('H15','E2','Instrumento práctico y rúbrica para las 5 áreas DigComp 2.2',8,'Alta','Por hacer','S2',{historia:'Como equipo, queremos medir habilidades con ejercicios y no solo con percepción, para tener una línea base confiable.',criterios:'Un ejercicio por área; rúbrica con niveles.'}),
-      B('H16','E2','Aplicar la evaluación y clasificar niveles por área',5,'Alta','Por hacer','S2'),
-      B('H17','E4','Definir indicadores, metas y fórmulas de cálculo',3,'Media','Por hacer','S2'),
-      B('H18','E3','Priorizar brechas y definir módulos por área DigComp',5,'Alta','Por hacer','S3'),
-      B('H19','E3','Diseñar talleres y recursos educativos',8,'Alta','Por hacer','S3'),
-      B('H20','E3','Estructurar la implementación en sprints formativos con estudiantes',3,'Media','Por hacer','S3'),
-      B('H21','E4','Configurar semáforo y reportes del tablero',3,'Media','Por hacer','S3'),
-      B('H22','E0','Cronograma por sprints y presupuesto',3,'Media','Por hacer','S3'),
-      B('H23','E0','Resumen, abstract, introducción y conclusiones',3,'Media','Por hacer','S3'),
-      B('H24','E0','Video de presentación',3,'Media','Por hacer','S3')],
-    Daily:[
-      {id:'D1',fecha:'2026-11-03',persona:'P3',hice:'Ajusté la pregunta y los objetivos para quitar Jira. Monté la hoja y el Apps Script del tablero.',hare:'Publicar el tablero en GitHub Pages y compartir el enlace con el grupo.',bloqueos:''},
-      {id:'D2',fecha:'2026-11-03',persona:'P1',hice:'Primer borrador de las preguntas de acceso a dispositivos.',hare:'Agregar preguntas de hábitos de uso y pasarla a Google Forms.',bloqueos:'Necesitamos saber cuántos estudiantes tiene grado octavo para calcular la muestra.'},
-      {id:'D3',fecha:'2026-11-02',persona:'P5',hice:'Recopilé 3 antecedentes nacionales sobre brecha digital escolar.',hare:'Buscar 2 antecedentes internacionales y empezar el marco teórico.',bloqueos:''}],
-    Retro:[
-      {id:'R1',sprint:'S0',tipo:'bien',texto:'Dividimos bien las secciones del documento'},
-      {id:'R2',sprint:'S0',tipo:'mejorar',texto:'Entregamos el avance sobre la hora'},
-      {id:'R3',sprint:'S0',tipo:'accion',texto:'Fijar entregas internas 2 días antes de la fecha real'}],
-    Diagnostico:[
-      {id:'A1',area:'Información y datos',lineaBase:48,meta:70,final:''},
-      {id:'A2',area:'Comunicación y colaboración',lineaBase:62,meta:75,final:''},
-      {id:'A3',area:'Creación de contenidos',lineaBase:35,meta:65,final:''},
-      {id:'A4',area:'Seguridad',lineaBase:30,meta:70,final:''},
-      {id:'A5',area:'Resolución de problemas',lineaBase:41,meta:65,final:''}],
-    Indicadores:[
-      {id:'I1',objetivo:'OE1',nombre:'Estudiantes caracterizados',meta:90,actual:'',unidad:'%'},
-      {id:'I2',objetivo:'OE1',nombre:'Consentimientos informados recibidos',meta:100,actual:'',unidad:'%'},
-      {id:'I3',objetivo:'OE2',nombre:'Estudiantes evaluados en las 5 áreas',meta:90,actual:'',unidad:'%'},
-      {id:'I4',objetivo:'OE3',nombre:'Módulos formativos diseñados',meta:5,actual:1,unidad:'módulos'},
-      {id:'I5',objetivo:'OE3',nombre:'Talleres planificados',meta:10,actual:'',unidad:'talleres'},
-      {id:'I6',objetivo:'OE4',nombre:'Indicadores con línea base definida',meta:100,actual:67,unidad:'%'}]
+    n, actualizado:'', demo:true,
+    preguntas:[
+      uni(1,'1. ¿Tienes celular?',{'Sí, uno propio (solo mío)':17,'Uso uno compartido con mi familia':6,'No tengo acceso a celular':1}),
+      uni(2,'2. ¿En tu casa hay computador (portátil o de escritorio) o tablet que funcione?',{'Sí, uno solo para mí':4,'Sí, pero lo compartimos en la familia':11,'No hay':9}),
+      uni(3,'3. ¿Con cuántas personas compartes ese computador o tablet?',{'No lo comparto':4,'Con 1 persona':3,'Con 2 o 3 personas':6,'Con 4 personas o más':2,'No hay computador ni tablet en mi casa':9}),
+      uni(4,'4. Cuando necesitas hacer una tarea en computador, ¿puedes usar uno?',{'Sí, siempre que lo necesito':6,'A veces, porque lo usan otras personas':7,'Solo en el colegio':5,'Tengo que ir a otro lugar (café internet, familiar, biblioteca)':4,'Casi nunca tengo acceso':2}),
+      uni(5,'5. ¿Qué tipo de internet tienes en tu casa?',{'Wifi (internet fijo)':9,'Wifi y datos':6,'Solo datos del celular (plan o recargas)':7,'No tengo internet en casa':2}),
+      esc_(6,'6. ¿Qué tan buena es tu conexión a internet en casa?',{'1':2,'2':5,'3':8,'4':5,'5':2}),
+      multi(7,'7. ¿En qué lugares te conectas a internet?',{'En mi casa':20,'En el colegio':11,'En casa de un familiar o amigo':8,'Café internet':3,'Biblioteca pública':2,'Zonas wifi gratis (parques, portales, centros comerciales)':6,'Otro':1},24),
+      uni(8,'8. En el último mes, ¿has dejado de hacer una tarea por falta de internet o de un aparato?',{'Nunca':13,'1 o 2 veces':7,'3 a 5 veces':3,'Más de 5 veces':1}),
+      uni(9,'9. En un día normal de clases, ¿cuánto tiempo usas el celular, computador o tablet?',{'Menos de 1 hora':2,'Entre 1 y 3 horas':8,'Entre 3 y 5 horas':8,'Más de 5 horas':6}),
+      multi(11,'11. ¿Cuáles de estas herramientas has usado alguna vez?',{'Correo electrónico (Gmail, Outlook)':15,'Word o Google Docs':17,'PowerPoint o Google Slides':14,'Excel o Google Sheets':6,'Google Classroom o Teams':9,'Canva':11,'Editores de video (CapCut, InShot)':16,'Inteligencia artificial (ChatGPT, Gemini, Meta AI)':13,'Programación (Scratch, Code.org)':3,'Otro':0},23),
+      uni(12,'12. En el colegio, ¿con qué frecuencia usan computadores o tablets en clase?',{'Nunca':3,'Una vez al mes o menos':9,'Una vez a la semana':10,'Varias veces a la semana':2}),
+      multi(13,'13. Cuando tienes un problema con la tecnología, ¿a quién le pides ayuda?',{'A mis papás o acudientes':7,'A mis hermanos o primos':10,'A mis amigos':9,'A un profesor':4,'Busco en internet o YouTube':14,'Le pregunto a una inteligencia artificial':6,'Lo resuelvo solo(a)':8,'Otro':0},24),
+      esc_(14,'14. ¿Alguien en tu casa te habla sobre cómo cuidarte en internet?',{'1':5,'2':6,'3':7,'4':4,'5':2}),
+      multi(20,'20. ¿Qué te gustaría aprender en un taller de tecnología? (elige hasta 3)',{'Crear y editar videos':14,'Diseño gráfico (Canva, afiches, publicaciones)':9,'Programación o crear videojuegos':12,'Cuidarme en internet y redes sociales':6,'Usar bien Word, PowerPoint y Excel':8,'Usar la inteligencia artificial para estudiar':11,'Buscar información confiable y detectar noticias falsas':5,'Otro':1},24)
+    ],
+    cuadriculas:[
+      {num:10,titulo:'10. ¿Con qué frecuencia usas la tecnología para…?',tipo:'cuadricula',filas:[
+        {fila:'Hacer tareas o estudiar',conteo:fq(1,10,9,4)},{fila:'Ver videos',conteo:fq(0,2,6,16)},{fila:'Redes sociales',conteo:fq(3,3,6,12)},
+        {fila:'Chatear',conteo:fq(1,2,4,17)},{fila:'Jugar videojuegos',conteo:fq(5,6,6,7)},{fila:'Aprender algo nuevo por mi cuenta',conteo:fq(6,10,5,3)},
+        {fila:'Crear contenido (videos, fotos, diseños)',conteo:fq(9,8,4,3)}]}
+    ].concat(digcomp.map(a=>({num:a.num,titulo:a.num+'. '+a.area,tipo:'cuadricula',filas:[]}))),
+    digcomp
   };
 }
 
 /* ---------- arranque ---------- */
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); VIEW=b.dataset.v; render();
-});
+document.getElementById('logoHeader').innerHTML = logoSVG('lh');
+document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(logoSVG('fv').replace('<svg ','<svg width="64" height="64" '));
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#btnCfg').onclick = openCfg;
 $('#btnReload').onclick = async ()=>{ $('#app').innerHTML='<div class="loading">Recargando…</div>'; await load(); render(); toast('Datos actualizados'); };
 (async ()=>{ await load(); render(); })();
