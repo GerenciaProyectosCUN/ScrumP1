@@ -66,7 +66,7 @@ main{padding:22px 0 40px}
 .chartbox{position:relative;height:260px}
 .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EAF1FE;color:var(--blue)}
 .section-title{display:flex;align-items:center;gap:12px;margin:28px 0 4px}
-.section-title .n{width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Montserrat;font-size:14px;flex:none}
+.section-title .n{width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Montserrat,Inter,sans-serif;font-size:14px;flex:none}
 .section-title h2{font-size:19px;font-weight:800}
 .section-desc{color:var(--muted);font-size:13px;margin:0 0 4px 42px;max-width:860px}
 
@@ -89,7 +89,7 @@ main{padding:22px 0 40px}
 .hero .goal h3{font-size:19px;margin-top:10px;line-height:1.35;position:relative;z-index:1}
 .hero .goal p{color:#B7C3DD;font-size:12.5px;margin:10px 0 0;position:relative;z-index:1}
 .diag-cta{display:flex;flex-direction:column;justify-content:space-between}
-.diag-cta .big{font-family:Montserrat;font-weight:800;font-size:40px;color:var(--navy);line-height:1}
+.diag-cta .big{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:40px;color:var(--navy);line-height:1}
 .diag-cta button{align-self:flex-start;margin-top:12px}
 
 /* Epic progress / team */
@@ -164,7 +164,8 @@ tr.click:hover td{background:var(--soft)}
 .dgrid{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
 form.stack label{display:block;font-size:12.5px;font-weight:600;color:var(--navy2);margin-bottom:10px}
 form.stack label>input,form.stack label>select,form.stack label>textarea{display:block;width:100%;margin-top:5px;font-weight:400}
-.dday{font-family:Montserrat;font-weight:700;margin:14px 0 8px;font-size:15px;text-transform:capitalize}
+.dday{font-family:Montserrat,Inter,sans-serif;font-weight:700;margin:14px 0 8px;font-size:15px}
+.dday::first-letter{text-transform:uppercase}
 .dentry{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .dentry .q{font-size:12px;color:var(--muted);font-weight:600}
 .dentry p{margin:0 0 6px}
@@ -180,15 +181,15 @@ form.stack label>input,form.stack label>select,form.stack label>textarea{display
 .dist li.hi .track i{background:linear-gradient(90deg,#0B1F44,#2563EB)}
 .qcard h4{font-size:14px;font-weight:700;line-height:1.35}
 .qcard .sub{margin-bottom:10px}
-.stack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#E8EDF6}
-.stack i{display:block;height:100%}
+.fstack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#E8EDF6}
+.fstack i{display:block;height:100%}
 .freq-row{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:12px;align-items:center;padding:6px 0;font-size:12.8px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .areas .arow{display:grid;grid-template-columns:1fr 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .areas .arow:last-child{border-bottom:0}
 .areas .arow b{font-size:13px}
-.areas .arow .pct{font-family:Montserrat;font-weight:800;font-size:18px;text-align:right;color:var(--navy)}
+.areas .arow .pct{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:18px;text-align:right;color:var(--navy)}
 .prior{background:#E8FAFD;border:1px solid #BDEBF4;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
 .privacy{display:flex;gap:10px;align-items:flex-start;background:#EEF4FF;border:1px solid #D3E1FC;border-radius:12px;padding:12px 14px;font-size:12.8px;color:var(--navy2)}
 .privacy svg{flex:none;margin-top:1px}
@@ -1193,7 +1194,7 @@ function freqHTML(g){
     const daily = Math.round((f.conteo['Todos los días']||0)*100/tot);
     return {f, tot, daily}; }).sort((a,b)=>b.daily-a.daily);
   return `<div class="card"><h4 style="font-size:14px">${esc(cleanTitle(g.titulo))}</h4><p class="sub">Ordenado por el porcentaje que lo hace todos los días</p>
-    ${rows.map(({f,tot})=>`<div class="freq-row"><span>${esc(f.fila)}</span><div class="stack">${FREQ.map((k,i)=>{ const p=(f.conteo[k]||0)*100/tot; return p?`<i style="width:${p}%;background:${FREQ_COL[i]}" title="${esc(k)}: ${Math.round(p)}%"></i>`:''; }).join('')}</div></div>`).join('')}
+    ${rows.map(({f,tot})=>`<div class="freq-row"><span>${esc(f.fila)}</span><div class="fstack">${FREQ.map((k,i)=>{ const p=(f.conteo[k]||0)*100/tot; return p?`<i style="width:${p}%;background:${FREQ_COL[i]}" title="${esc(k)}: ${Math.round(p)}%"></i>`:''; }).join('')}</div></div>`).join('')}
     <div class="legend">${FREQ.map((k,i)=>`<span><i style="background:${FREQ_COL[i]}"></i>${k}</span>`).join('')}</div></div>`;
 }
 function sectionHead(n, titulo, desc){ return `<div class="section-title"><span class="n">${n}</span><h2>${titulo}</h2></div><p class="section-desc">${desc}</p>`; }
