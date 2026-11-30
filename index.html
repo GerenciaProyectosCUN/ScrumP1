@@ -284,7 +284,7 @@ footer b{color:var(--navy)}
    Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec)
    o configúrala desde el botón ⚙ Conexión.
    ========================================================= */
-const API_URL_DEFAULT = '';
+const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbyxNJyd-Rjd-Q2BabmaCjzN6A6S-VAMd80JLrKszu2pb8n1CHrhmyY0rggeVhCi2dnyig/exec';
 
 /* ---------- Logo BrechaCero (SVG) ---------- */
 function logoSVG(id, mono){
@@ -820,7 +820,7 @@ function currentSprint(){
   return DB.Sprints.find(s=>s.inicio<=t && s.fin>=t) || DB.Sprints[DB.Sprints.length-1] || null;
 }
 const sortSprints = () => DB.Sprints.sort((a,b)=>String(a.inicio).localeCompare(String(b.inicio)));
-function cfg(){ return Object.assign({apiUrl:API_URL_DEFAULT, clave:''}, store.get('bc_cfg')||{}); }
+function cfg(){ const s = store.get('bc_cfg')||{}; return {apiUrl: (s.apiUrl||'').trim() || API_URL_DEFAULT, clave: s.clave||''}; }
 
 /* ---------- datos ---------- */
 async function load(){
